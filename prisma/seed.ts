@@ -204,7 +204,7 @@ async function main() {
       title: "RCM Invoice Format in Excel — Self Invoice (Unregistered Supplier)",
       description:
         "Free RCM invoice format in Excel. Self invoice for unregistered dealer purchases under GST. Auto-calculates CGST, SGST, and totals.",
-      content: `This is a free **RCM invoice format in Excel** — the self invoice format under GST for Reverse Charge (RCM). Accountants also search for it as an **unregistered dealer invoice format**. Use it when you receive goods or services from an unregistered supplier and GST is payable by you as the recipient. If you are the registered supplier issuing the bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. The commercial bill the unregistered shop gives you, with no GST and no GSTIN, is a different file: the [URD purchase bill format](/templates/urd-purchase-bill-format). Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
+      content: `This is a free **RCM invoice format in Excel** — the self invoice format under GST for Reverse Charge (RCM). Use it when you receive goods or services from an unregistered supplier and GST is payable by you as the recipient. The bill that supplier writes, with no GST and no GSTIN, is a different file: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing the bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
 
 Under Section 31(3)(f) of the CGST Act, a registered business that receives goods or services from an **unregistered supplier** (where GST is payable under Reverse Charge Mechanism) must issue a **self invoice** to itself.
 
@@ -303,9 +303,9 @@ For a regular tax invoice where the supplier is registered and charges GST, use 
             "This page is the RCM invoice format: a self invoice the recipient issues when the supplier is unregistered and GST is payable under reverse charge. It is not the [RCM bill format](/templates/rcm-bill-format). That bill is issued by a registered supplier, and the sample is GTA freight where the supplier does not collect the tax. Do not raise both for the same supply."
         },
         {
-          question: "Is this an unregistered dealer invoice format in Excel?",
+          question: "Is this the unregistered dealer's own invoice?",
           answer:
-            "Yes, when GST is payable by you under reverse charge. You are the registered buyer, the dealer has no GSTIN, and you issue this invoice to yourself. Fill their name and address, leave GSTIN blank, and mark Reverse Charge as Yes. The dealer's own bill, with no GST on it, is a separate [URD purchase bill format](/templates/urd-purchase-bill-format). Do not add GST to the dealer's bill."
+            "No. The invoice an unregistered dealer issues, with no GST and no GSTIN, is the [unregistered dealer invoice format](/templates/urd-purchase-bill-format) (a URD purchase bill). This page is the self invoice the registered buyer issues when GST is payable under reverse charge. Leave the supplier GSTIN blank here, and do not add GST to the dealer's bill."
         },
         {
           question: "Is there a free self invoice format under GST Excel download?",
@@ -797,7 +797,7 @@ Guide: [How to create an invoice for free sample under GST in Excel](/blog/how-t
     const urdPurchaseBillData = {
       title: "URD Purchase Bill Format in Excel",
       description:
-        "Free unregistered purchase bill format in Excel. The bill a URD supplier issues. No GST and no GSTIN. Sample stationery purchase ₹4,800.",
+        "Free unregistered dealer invoice format in Excel. The URD purchase bill a supplier with no GSTIN issues. No GST is added.",
       content: `This is a free **URD purchase bill format in Excel** — the **unregistered purchase bill format** people also call an **unregistered purchase invoice format under GST**. The supplier is not registered. The bill shows the goods and the amount the buyer pays. It does not show GST, and it does not show a GSTIN for the supplier.
 
 Section 31 of the CGST Act tells a **registered** person to issue a tax invoice. An unregistered supplier is not that person. Section 32 says a person who is not registered shall not collect tax under the Act. Putting CGST and SGST on this bill is the mistake the sheet is built to prevent: there is no GST column.
@@ -844,9 +844,9 @@ Guide: [How to create a URD purchase bill format in Excel](/blog/how-to-create-u
       fileUrl: "/files/urd-purchase-bill-format.xlsx",
       thumbnailUrl: null,
       categoryId: gstCategory.id,
-      seoTitle: "URD Purchase Bill Format in Excel — Free",
+      seoTitle: "Unregistered Dealer Invoice Format in Excel",
       seoDescription:
-        "Free unregistered purchase bill format in Excel. A URD supplier's bill with no GST and no GSTIN. Sample: paper, pens, and a stapler, ₹4,800.",
+        "Free unregistered dealer invoice format in Excel. The URD purchase bill a supplier with no GSTIN issues. No GST. Download the .xlsx.",
       features: [
         "Bill issued by an unregistered supplier — no GSTIN field to invent",
         "No GST column. Section 32: an unregistered person does not collect tax",
@@ -2116,9 +2116,9 @@ Net salary is gross earnings minus total deductions. Gross earnings usually incl
       fileUrl: "/files/vlookup-formula-template.xlsx",
       thumbnailUrl: null,
       categoryId: educationCategory.id,
-      seoTitle: "Free VLOOKUP Formula Template for Excel",
+      seoTitle: "VLOOKUP Formula in Excel — Example File Download",
       seoDescription:
-        "Download a free VLOOKUP formula template for Excel. Practice exact-match VLOOKUP with product and employee lookup examples.",
+        "Free VLOOKUP formula template: an example file download for Excel. Exact-match product and employee lookups you can edit.",
       features: [
         "Working exact-match VLOOKUP formulas",
         "Product price lookup with line total calculation",
@@ -2774,7 +2774,9 @@ GST law does not prescribe the software. It is valid when the Rule 55 particular
       create: { slug: "how-to-create-invoice-for-free-sample-under-gst-in-excel", ...freeSamplePostData }
     });
 
-    const urdPurchasePostContent = `A **URD purchase bill format** is the bill an unregistered supplier gives you. It is also what people mean by an **unregistered purchase bill format** and, often, by an **unregistered purchase invoice format under GST**. This guide fills one in Excel and checks the arithmetic: copier paper ₹3,600, ball pens ₹500, a desktop stapler ₹700, total ₹4,800, GST nil. Download the [URD purchase bill format](/templates/urd-purchase-bill-format) and follow the cells.
+    const urdPurchasePostContent = `A **URD purchase bill format** is the bill an unregistered supplier gives you. It is also what people mean by an **unregistered purchase bill format** and, often, by an **unregistered purchase invoice format under GST**. This guide fills one in Excel and checks the arithmetic: copier paper ₹3,600, ball pens ₹500, a desktop stapler ₹700, total ₹4,800, GST nil. Download the [unregistered dealer invoice format](/templates/urd-purchase-bill-format) and follow the cells.
+
+**Customer type URD means unregistered dealer.** The party has no GSTIN. On a bill or in an accounting screen, URD is that status: the person is not registered under GST, so the bill cannot collect CGST, SGST, or IGST. It is not a tax rate, and it is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax.
 
 The same search with "invoice" instead of "bill" is this document when the supplier has no GSTIN and nobody is paying GST. It is not the self invoice.
 
@@ -2839,7 +2841,10 @@ Bills issued after the effective date of registration are tax invoices, from the
 No. Their GSTIN identifies the buyer in their purchase register. The supplier's status cell still says Unregistered, and the GST cell stays 0.
 
 ### Is the Excel bill valid?
-GST law does not prescribe the software for a commercial bill. It is the right record when the supplier is actually unregistered and the amount payable matches what was paid. If the facts are a reverse-charge supply, the buyer still needs a self invoice. No layout of this bill replaces that.`;
+GST law does not prescribe the software for a commercial bill. It is the right record when the supplier is actually unregistered and the amount payable matches what was paid. If the facts are a reverse-charge supply, the buyer still needs a self invoice. No layout of this bill replaces that.
+
+### What does customer type URD mean?
+Customer type URD means unregistered dealer. The party has no GSTIN, so they cannot collect GST under Section 32 of the CGST Act. The record of that sale is this purchase bill, with tax at zero. It is not a tax invoice, and it is not the self invoice a registered buyer issues under reverse charge.`;
 
     const urdPurchasePostData = {
       title: "How to Create a URD Purchase Bill Format in Excel",
@@ -2850,7 +2855,7 @@ GST law does not prescribe the software for a commercial bill. It is the right r
       categoryId: guidesCategory.id,
       seoTitle: "URD Purchase Bill Format in Excel — Guide",
       seoDescription:
-        "How to make an unregistered purchase bill in Excel. No GST and no supplier GSTIN. Worked example: stationery worth ₹4,800.",
+        "Customer type URD means unregistered dealer (no GSTIN). Make that purchase bill in Excel with GST at zero. Worked example ₹4,800.",
       published: true
     };
     await prisma.blogPost.upsert({
