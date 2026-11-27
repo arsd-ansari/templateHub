@@ -182,9 +182,9 @@ async function main() {
             "If GST is payable by you under Reverse Charge, you must issue a self invoice — not a regular GST tax invoice. Download the [RCM invoice format / self invoice](/templates/self-invoice-rcm-template), then the [RCM payment voucher](/templates/rcm-payment-voucher-template) when you pay. If the unregistered supplier is only handing you their own bill and you do not owe GST, keep that as a [URD purchase bill](/templates/urd-purchase-bill-format). Do not add GST to it."
         },
         {
-          question: "Can I use this as an invoice for free samples under GST?",
+          question: "Can this GST tax invoice be used when the customer pays nothing?",
           answer:
-            "No. Samples sent free of cost, without consideration, are not a supply, except where Schedule I applies (CBIC Circular No. 92/11/2019-GST). Move them on a delivery challan under Rule 55, not on this tax invoice. Download the [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst)."
+            "No. Samples sent free of cost, without consideration, are not a supply, except where Schedule I applies (CBIC Circular No. 92/11/2019-GST). Move them on a delivery challan under Rule 55, not on this tax invoice. Download the [invoice for free samples under GST](/templates/invoice-for-free-sample-under-gst)."
         }
       ]
     };
