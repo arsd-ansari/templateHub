@@ -842,6 +842,8 @@ Give the bill its own number. UPB-001 is the sample. Do not reuse a tax-invoice 
 
 Rewrite the amount in words if you change the lines. The printed words match ₹4,800. Excel will not write the words for you.
 
+The ₹4,800 is an expense and there is no input tax on it. When you add the month's sales and costs, use a [profit and loss excel template](/templates/profit-and-loss-statement).
+
 Guide: [How to create a URD purchase bill format in Excel](/blog/how-to-create-urd-purchase-bill-format-in-excel).`,
       fileUrl: "/files/urd-purchase-bill-format.xlsx",
       thumbnailUrl: null,
@@ -1489,17 +1491,17 @@ For step-by-step guidance, read: [How to Track Business Expenses in Excel](/blog
     });
 
     const plData = {
-      title: "Profit and Loss Statement Template",
+      title: "Profit and Loss Excel Template",
       description:
-        "A free profit and loss statement (income statement) template for Excel and Google Sheets. Enter your revenue and expenses and the gross profit and net profit calculate automatically.",
+        "Free profit and loss excel template for Excel and Google Sheets. Enter revenue and expenses and gross profit and net profit calculate automatically.",
       content:
-        "A profit and loss statement (also called an income statement or P&L) shows whether your business made money over a period. It is one of the most important reports for any small business, and the basis for filing taxes and understanding your margins. This template lays it out cleanly: list your revenue, your cost of goods sold, and your operating expenses, and the spreadsheet calculates Total Revenue, Gross Profit, Total Expenses, and your final Net Profit automatically. Just replace the sample figures with your own — perfect for small businesses that want a clear financial picture without paying for accounting software.",
+        "This free **profit and loss excel template** is the income statement for a period. A profit and loss statement shows whether the business made money: list revenue, cost of goods sold, and operating expenses, and the sheet calculates total revenue, gross profit, total expenses, and net profit. Replace the sample figures with your own. It is the month's result without accounting software.",
       fileUrl: "/files/profit-and-loss-statement.xlsx",
       thumbnailUrl: null,
       categoryId: accountingCategory.id,
-      seoTitle: "Free Profit and Loss Statement Template for Excel",
+      seoTitle: "Profit and Loss Excel Template — Free Download",
       seoDescription:
-        "Download a free profit and loss statement template for Excel and Google Sheets. Auto-calculates gross profit and net profit from your revenue and expenses.",
+        "Free profit and loss excel template. Enter revenue and expenses in Excel or Google Sheets. Gross profit and net profit calculate automatically.",
       features: [
         "Auto-calculates gross profit and net profit",
         "Clear revenue, COGS and expense sections",
@@ -1524,7 +1526,14 @@ For step-by-step guidance, read: [How to Track Business Expenses in Excel](/blog
     };
     await prisma.template.upsert({
       where: { slug: "profit-and-loss-statement" },
-      update: { fileUrl: plData.fileUrl, seoTitle: plData.seoTitle, seoDescription: plData.seoDescription },
+      update: {
+        title: plData.title,
+        description: plData.description,
+        content: plData.content,
+        fileUrl: plData.fileUrl,
+        seoTitle: plData.seoTitle,
+        seoDescription: plData.seoDescription
+      },
       create: { slug: "profit-and-loss-statement", ...plData }
     });
 
@@ -1786,7 +1795,7 @@ People mix these up. **Gross profit** is what is left after the direct cost of y
 
 ## Save time with a free template
 
-You can set all of this up from scratch, or start from our [free Profit and Loss Statement template](/templates/profit-and-loss-statement) — it already has the revenue, COGS, and expense sections with the gross profit and net profit formulas built in. Just enter your figures.
+You can set all of this up from scratch, or start from our [profit and loss excel template](/templates/profit-and-loss-statement) — it already has the revenue, COGS, and expense sections with the gross profit and net profit formulas built in. Just enter your figures.
 
 To track the day-to-day numbers that feed your P&L, our [business expense tracker](/templates/business-expense-tracker) and [cash book template](/templates/cash-book-template) work well alongside it.
 
