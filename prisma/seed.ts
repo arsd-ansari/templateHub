@@ -2390,11 +2390,11 @@ Yes. Download the [self invoice format under GST (RCM) Excel template](/template
       create: { slug: "how-to-create-self-invoice-under-gst-rcm-in-excel", ...rcmPostData }
     });
 
-    const paymentVoucherPostContent = `A bank UTR is not a GST payment voucher. When you pay an unregistered supplier and tax is under Reverse Charge, Section 31(3)(g) requires a **payment voucher**. This guide shows what goes on the voucher, how it differs from the self invoice, and how to fill the format in Excel. You can also [download the free RCM payment voucher](/templates/rcm-payment-voucher-template).
+    const paymentVoucherPostContent = `A **payment voucher in GST** is the document a registered recipient issues when they pay for an inward supply on which GST is payable under reverse charge. Section 31(3)(g) of the CGST Act requires that voucher, and Rule 52 lists its fields. A bank UTR is not a payment voucher. Download the [RCM payment voucher format in Excel](/templates/rcm-payment-voucher-template).
 
 ## What is a payment voucher under GST?
 
-A payment voucher is the document the **registered recipient** issues when they pay for an inward supply on which GST is payable under Reverse Charge. Rule 52 lists the fields: your GSTIN, the supplier's name and address, a consecutive voucher number, the date, a description, the amount paid, the place of supply, and whether tax is on reverse charge.
+The fields are your GSTIN, the supplier's name and address, a consecutive voucher number, the date, a description, the amount paid, the place of supply, and whether tax is on reverse charge.
 
 It is a payment record. It is not a tax invoice. ITC still sits on the [self invoice / RCM invoice format](/templates/self-invoice-rcm-template) you raised when you received the goods or services.
 
@@ -2455,15 +2455,15 @@ PV-001, PV-002 for vouchers. SI-001, SI-002 for self invoices. Keep both away fr
 [Self invoice format under GST (RCM) in Excel](/blog/how-to-create-self-invoice-under-gst-rcm-in-excel).`;
 
     const paymentVoucherPostData = {
-      title: "How to Create a Payment Voucher Under GST (RCM) in Excel",
+      title: "A Payment Voucher in GST Is the RCM Payment Record",
       excerpt:
-        "GST payment voucher for Reverse Charge: what Rule 52 requires, vs a self invoice, what you pay the supplier vs the government, and a free Excel download.",
+        "A payment voucher in GST is the record a registered recipient issues when paying a reverse-charge supply. A bank UTR is not that voucher. Free Excel download.",
       content: paymentVoucherPostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "Payment Voucher Under GST (RCM) in Excel — Free Format",
+      seoTitle: "A Payment Voucher in GST Is the RCM Payment Record",
       seoDescription:
-        "How to make a GST payment voucher for RCM in Excel — Rule 52 fields, vs self invoice, cash-ledger GST, and a free payment voucher download.",
+        "A payment voucher in GST is the record a registered recipient issues when paying a reverse-charge supply. A bank UTR is not that voucher. Free Excel download.",
       published: true
     };
     await prisma.blogPost.upsert({
