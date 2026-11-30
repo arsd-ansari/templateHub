@@ -1920,17 +1920,17 @@ Yes. Upload the .xlsx file to Google Drive and open with Google Sheets. Formulas
   });
   if (payrollCategory) {
     const salarySlipData = {
-      title: "Salary Slip Template",
+      title: "Salary Slip Format in Excel",
       description:
-        "A free salary slip template for Excel and Google Sheets. Enter earnings and deductions once, and gross pay, total deductions, and net salary calculate automatically.",
+        "Salary slip format in Excel for a monthly pay statement. Enter earnings and deductions once. Gross pay, total deductions, and net salary calculate automatically.",
       content:
-        "A salary slip is the monthly pay statement an employer gives to an employee, showing earnings, deductions, and the final net salary payable. This template keeps the format simple and professional: fill in company details, employee details, salary month, earnings such as basic pay and HRA, and deductions such as provident fund, professional tax, or TDS. The sheet automatically totals gross earnings, total deductions, and net salary payable. It is useful for small businesses, HR teams, accountants, and founders who need a clean payroll document without setting up full payroll software.",
+        "A salary slip format in Excel is the monthly pay statement an employer gives an employee. It lists earnings, deductions, and the net salary payable. Fill in the company, the employee, the salary month, earnings such as basic pay and HRA, and deductions such as provident fund, professional tax, or TDS. Gross earnings, total deductions, and net salary calculate automatically. It is the pay document for a small business that is not running payroll software.",
       fileUrl: "/files/salary-slip-template.xlsx",
       thumbnailUrl: null,
       categoryId: payrollCategory.id,
-      seoTitle: "Free Salary Slip Template for Excel (Auto Net Pay)",
+      seoTitle: "Salary Slip Format in Excel — Free Download",
       seoDescription:
-        "Download a free salary slip template for Excel and Google Sheets. Auto-calculates gross earnings, deductions, and net salary payable.",
+        "Salary slip format in Excel with earnings, deductions, and net salary. Free download. Gross pay and deductions calculate automatically.",
       features: [
         "Auto-calculates gross earnings, deductions, and net salary",
         "Separate earnings and deductions sections",
@@ -1956,7 +1956,14 @@ Yes. Upload the .xlsx file to Google Drive and open with Google Sheets. Formulas
     };
     await prisma.template.upsert({
       where: { slug: "salary-slip-template" },
-      update: { fileUrl: salarySlipData.fileUrl, seoTitle: salarySlipData.seoTitle, seoDescription: salarySlipData.seoDescription },
+      update: {
+        title: salarySlipData.title,
+        description: salarySlipData.description,
+        content: salarySlipData.content,
+        fileUrl: salarySlipData.fileUrl,
+        seoTitle: salarySlipData.seoTitle,
+        seoDescription: salarySlipData.seoDescription
+      },
       create: { slug: "salary-slip-template", ...salarySlipData }
     });
   }
@@ -2123,7 +2130,7 @@ Net salary is gross earnings minus total deductions. Gross earnings usually incl
       description:
         "A free VLOOKUP formula practice template for Excel and Google Sheets. Learn exact-match VLOOKUP with product price and employee detail examples, dropdowns, and ready-made formulas.",
       content:
-        "VLOOKUP is one of the most useful Excel formulas for finding related information from a table. This template gives you working examples instead of a blank explanation: enter a product code to return product name, category, price, and stock, or enter an employee ID to return department, location, and manager. The workbook also includes a quick guide sheet that explains each part of the VLOOKUP syntax, why exact match matters, and how to avoid common errors such as #N/A. It is ideal for beginners, office teams, students, and anyone who wants to understand lookup formulas by editing a real spreadsheet.",
+        "VLOOKUP is one of the most useful Excel formulas for finding related information from a table. This template gives you working examples instead of a blank explanation: enter a product code to return product name, category, price, and stock, or enter an employee ID to return department, location, and manager. The workbook also includes a quick guide sheet that explains each part of the VLOOKUP syntax, why exact match matters, and how to avoid common errors such as #N/A. It is ideal for beginners, office teams, students, and anyone who wants to understand lookup formulas by editing a real spreadsheet. When that lookup is an employee ID for payroll, the pay document is a [salary slip format in Excel](/templates/salary-slip-template).",
       fileUrl: "/files/vlookup-formula-template.xlsx",
       thumbnailUrl: null,
       categoryId: educationCategory.id,
@@ -2155,7 +2162,12 @@ Net salary is gross earnings minus total deductions. Gross earnings usually incl
     };
     await prisma.template.upsert({
       where: { slug: "vlookup-formula-template" },
-      update: { fileUrl: vlookupData.fileUrl, seoTitle: vlookupData.seoTitle, seoDescription: vlookupData.seoDescription },
+      update: {
+        content: vlookupData.content,
+        fileUrl: vlookupData.fileUrl,
+        seoTitle: vlookupData.seoTitle,
+        seoDescription: vlookupData.seoDescription
+      },
       create: { slug: "vlookup-formula-template", ...vlookupData }
     });
   }
