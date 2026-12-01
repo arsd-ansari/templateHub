@@ -2595,7 +2595,7 @@ Yes, if the Rule 46 particulars are on it, including whether tax is payable on r
       create: { slug: "how-to-create-rcm-bill-format-under-gst-in-excel", ...rcmBillPostData }
     });
 
-    const rcmTaxInvoicePostContent = `An **RCM tax invoice format under GST** is the tax invoice a registered supplier issues when the recipient pays the GST. It is not a self invoice, and it is not the GTA consignment bill. This guide fills one in Excel, with a firm-of-advocates sample you can check by hand: fee ₹40,000, CGST ₹3,600, SGST ₹3,600, and ₹40,000 collected. Download the [RCM tax invoice format](/templates/rcm-tax-invoice-format) and follow the cells.
+    const rcmTaxInvoicePostContent = `To make an RCM invoice in GST, the registered supplier issues the tax invoice and does not collect the tax. The recipient pays that tax to the government. Download the [RCM tax invoice format](/templates/rcm-tax-invoice-format). It is not a self invoice, and it is not the GTA consignment bill. This guide fills one in Excel, with a firm-of-advocates sample you can check by hand: fee ₹40,000, CGST ₹3,600, SGST ₹3,600, and ₹40,000 collected.
 
 ## Which document you actually need
 
@@ -2682,15 +2682,15 @@ Yes, if the Rule 46 particulars are on it, including whether tax is payable on r
 The filled line is the sample: SAC 998212, ₹40,000, 18%, intra-state split of ₹3,600 and ₹3,600, supplier total ₹40,000. Change the names and the fee. Leave the tax formulas alone.`;
 
     const rcmTaxInvoicePostData = {
-      title: "How to Create an RCM Tax Invoice Format Under GST in Excel",
+      title: "How to Make an RCM Invoice in GST: Do Not Collect the Tax",
       excerpt:
-        "RCM tax invoice format under GST: the registered supplier's invoice, not a self invoice. A firm of advocates bills ₹40,000 at 18%, which splits into CGST ₹3,600 and SGST ₹3,600, and that GST is not added to the fee.",
+        "To make an RCM invoice in GST, the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
       content: rcmTaxInvoicePostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "RCM Tax Invoice Format Under GST in Excel — Free Guide",
+      seoTitle: "How to Make an RCM Invoice in GST: Do Not Collect the Tax",
       seoDescription:
-        "How to make an RCM tax invoice format under GST in Excel. Supplier-issued, GST not collected. Worked example: ₹40,000 legal fee, CGST ₹3,600 + SGST ₹3,600.",
+        "To make an RCM invoice in GST, the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
       published: true
     };
     await prisma.blogPost.upsert({
