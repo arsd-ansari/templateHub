@@ -263,7 +263,7 @@ Section 31(3)(g) makes the payment voucher mandatory whenever tax is payable und
 
 When you pay the supplier, raise the matching [RCM payment voucher](/templates/rcm-payment-voucher-template) — Section 31(3)(g) requires both documents.
 
-For a regular tax invoice where the supplier is registered and charges GST, use the [GST invoice format](/templates/gst-invoice-template) — the free GST invoice template. If that registered supplier must not collect the tax — the [RCM bill format](/templates/rcm-bill-format) is the document they issue, and you do not also self-invoice. For general (non-GST) invoicing, see the [Invoice Template](/templates/invoice-template). Step-by-step guide: [Self Invoice Format Under GST (RCM) in Excel](/blog/how-to-create-self-invoice-under-gst-rcm-in-excel).`,
+For a regular tax invoice where the supplier is registered and charges GST, use the [GST invoice format](/templates/gst-invoice-template) — the free GST invoice template. If that registered supplier must not collect the tax — the [RCM bill format](/templates/rcm-bill-format) is the document they issue, and you do not also self-invoice. For general (non-GST) invoicing, see the [Invoice Template](/templates/invoice-template). Step-by-step guide: [self invoice under GST](/blog/how-to-create-self-invoice-under-gst-rcm-in-excel).`,
       fileUrl: "/files/self-invoice-rcm-template.xlsx",
       thumbnailUrl: null,
       categoryId: gstCategory.id,
@@ -2294,9 +2294,9 @@ No. VLOOKUP can only look up values in the first column of the table range and r
       create: { slug: "how-to-use-vlookup-formula-in-excel", ...vlookupPostData }
     });
 
-    const rcmPostContent = `Need a **self invoice format under GST for RCM in Excel**? This guide shows when a self invoice is mandatory, how it differs from a regular tax invoice, and how to fill the format. You can also [download the free Excel template](/templates/self-invoice-rcm-template) and skip building the formulas.
+    const rcmPostContent = `A **self invoice under GST** is the tax invoice the registered buyer issues when the supplier is not registered and the buyer pays the GST under reverse charge. The supplier does not issue it. Download the [self invoice format under GST for RCM in Excel](/templates/self-invoice-rcm-template).
 
-If you are a registered business in India and you receive goods or services from an unregistered supplier, you cannot skip the paperwork by pretending the transaction did not happen. Under GST, you are the one who has to pay the tax — and you have to issue an invoice to yourself. This is called a **self invoice under Reverse Charge Mechanism (RCM)**. Here is how it works and how to raise one in Excel.
+Section 31(3)(f) of the CGST Act is the rule. It applies only when reverse charge is actually due, not on every purchase from an unregistered shop. The buyer reports that tax in GSTR-3B Table 3.1(d) and claims input tax credit in Table 4A(3) of the same return. Without this invoice, the credit on the reverse-charge tax can be disallowed.
 
 ## What is a self invoice under GST?
 
@@ -2379,15 +2379,15 @@ Yes. Best practice is to maintain a distinct consecutive series (for example SI-
 Yes. Download the [self invoice format under GST (RCM) Excel template](/templates/self-invoice-rcm-template). It is free, works in Excel and Google Sheets, and includes CGST/SGST formulas plus an RCM checklist.`;
 
     const rcmPostData = {
-      title: "Self Invoice Format Under GST (RCM) in Excel — Free Download",
+      title: "A Self Invoice under GST Is Issued by the Buyer",
       excerpt:
-        "Self invoice format under GST for RCM in Excel: when it is mandatory, vs a regular tax invoice, payment voucher rules, GSTR-3B, and a free Excel download.",
+        "A self invoice under GST is the tax invoice the registered buyer issues when the supplier has no GSTIN and reverse charge applies. Free Excel file.",
       content: rcmPostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "Self Invoice Format Under GST (RCM) in Excel — Free Template",
+      seoTitle: "A Self Invoice under GST Is Issued by the Buyer",
       seoDescription:
-        "How to create a self invoice format under GST for RCM in Excel — when it is mandatory, vs payment voucher, GSTR-3B, and a free RCM Excel download.",
+        "A self invoice under GST is the tax invoice the registered buyer issues when the supplier has no GSTIN and reverse charge applies. Free Excel file.",
       published: true
     };
     await prisma.blogPost.upsert({
