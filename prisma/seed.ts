@@ -2994,7 +2994,7 @@ Best practice is one signed receipt per month — that is what employers and the
       create: { slug: "how-to-create-rent-receipt-for-hra-in-excel", ...rentReceiptPostData }
     });
 
-    const monthlyBudgetPostContent = `Most people avoid making a **monthly budget** because they think it means spending less. It doesn't. A budget is just a plan for the money you already have — a way to know where it goes instead of wondering. Once you see the pattern, you can decide what to do about it. This guide shows you how to make a monthly budget in Excel from scratch, using a simple structure that works whether you earn a regular salary, freelance, or have variable income.
+    const monthlyBudgetPostContent = `How to create a monthly budget in Excel: take monthly take-home pay and split it into **50% needs**, **30% wants**, and **20% savings and debt payoff**. Put a Budgeted amount and an Actual amount on every line. Download the [monthly budget spreadsheet](/templates/monthly-budget-template).
 
 ## Why a monthly budget matters
 
@@ -3128,20 +3128,26 @@ Fixed expenses are roughly the same amount every month — rent or mortgage, ins
 Both work. Apps (Mint, YNAB, EveryDollar) auto-sync with your bank and are easier to maintain. Spreadsheets give you full control, work offline, don't require a subscription, and are portable. If you've tried apps and they didn't stick, a spreadsheet often does — because manually entering each transaction forces awareness.`;
 
     const monthlyBudgetPostData = {
-      title: "How to Make a Monthly Budget in Excel (Step-by-Step for Beginners)",
+      title: "How to Create a Monthly Budget in Excel: Split Pay 50/30/20",
       excerpt:
-        "Complete beginner-friendly guide to making a monthly budget in Excel — the 50/30/20 rule, the 5 sections every budget needs, step-by-step instructions, common mistakes to avoid, and a free monthly budget template to download.",
+        "How to create a monthly budget in Excel: split take-home pay into 50% needs, 30% wants, and 20% savings. Free monthly budget spreadsheet.",
       content: monthlyBudgetPostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "How to Make a Monthly Budget in Excel (Free Template + 50/30/20 Guide)",
+      seoTitle: "How to Create a Monthly Budget in Excel: Split Pay 50/30/20",
       seoDescription:
-        "Learn how to make a monthly budget in Excel step by step — the 50/30/20 rule, income, fixed and variable expenses, savings, debt payoff, plus a free monthly budget template.",
+        "How to create a monthly budget in Excel: split take-home pay into 50% needs, 30% wants, and 20% savings. Free monthly budget spreadsheet.",
       published: true
     };
     await prisma.blogPost.upsert({
       where: { slug: "how-to-make-monthly-budget-in-excel" },
-      update: { content: monthlyBudgetPostData.content, seoTitle: monthlyBudgetPostData.seoTitle, seoDescription: monthlyBudgetPostData.seoDescription },
+      update: {
+        title: monthlyBudgetPostData.title,
+        excerpt: monthlyBudgetPostData.excerpt,
+        content: monthlyBudgetPostData.content,
+        seoTitle: monthlyBudgetPostData.seoTitle,
+        seoDescription: monthlyBudgetPostData.seoDescription
+      },
       create: { slug: "how-to-make-monthly-budget-in-excel", ...monthlyBudgetPostData }
     });
 
