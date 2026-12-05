@@ -1762,7 +1762,7 @@ Then you need a self invoice under Reverse Charge, not a regular GST tax invoice
       create: { slug: "how-to-create-gst-invoice-in-excel", ...postData }
     });
 
-    const plPostContent = `A profit and loss statement (P&L) tells you the most important thing about your business: did it make money? It is also called an income statement, and you will need one for tax filing, loan applications, and simply understanding whether your business is healthy. The good news is you do not need accounting software to make one — Excel works perfectly. Here is how to build a profit and loss statement in Excel, step by step.
+    const plPostContent = `A profit and loss statement is revenue minus costs. Subtract the cost of goods sold from revenue to get gross profit, then subtract operating expenses to get net profit. To make a profit and loss statement in Excel, download the [profit and loss excel template](/templates/profit-and-loss-statement) and replace the sample figures with the month's revenue and expenses. It is also called an income statement. You need one for tax filing, a loan application, and a check on whether the business made money.
 
 ## What a profit and loss statement shows
 
@@ -1818,20 +1818,26 @@ COGS (Cost of Goods Sold) is the direct cost of what you actually sold — mater
 For sole proprietors and freelancers, an income summary is required to compute business income for your tax return. Companies must prepare a formal P&L as part of their financial statements. A clean Excel P&L is enough to give to your accountant.`;
 
     const plPostData = {
-      title: "How to Make a Profit and Loss Statement in Excel (Step-by-Step)",
+      title: "A Profit and Loss Statement in Excel Is Revenue Minus Costs",
       excerpt:
-        "Learn how to build a profit and loss statement in Excel step by step — revenue, COGS, gross profit, expenses, net profit, plus a free template to download.",
+        "A profit and loss statement is revenue minus costs. Subtract cost of goods sold for gross profit, then operating expenses for net profit. Free Excel template.",
       content: plPostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "How to Make a Profit and Loss Statement in Excel",
+      seoTitle: "A Profit and Loss Statement in Excel Is Revenue Minus Costs",
       seoDescription:
-        "Step-by-step guide to creating a profit and loss statement in Excel — gross profit vs net profit, common mistakes, and a free P&L template to download.",
+        "A profit and loss statement is revenue minus costs. Subtract cost of goods sold for gross profit, then operating expenses for net profit. Free Excel template.",
       published: true
     };
     await prisma.blogPost.upsert({
       where: { slug: "how-to-make-profit-and-loss-statement-in-excel" },
-      update: { content: plPostData.content, seoTitle: plPostData.seoTitle, seoDescription: plPostData.seoDescription },
+      update: {
+        title: plPostData.title,
+        excerpt: plPostData.excerpt,
+        content: plPostData.content,
+        seoTitle: plPostData.seoTitle,
+        seoDescription: plPostData.seoDescription
+      },
       create: { slug: "how-to-make-profit-and-loss-statement-in-excel", ...plPostData }
     });
 
