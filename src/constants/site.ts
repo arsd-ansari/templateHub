@@ -34,6 +34,7 @@ export const LEGAL_LINKS = [
 
 export const NAV_LINKS = [
   { href: "/templates", label: "Templates" },
+  { href: "/tools", label: "Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" }

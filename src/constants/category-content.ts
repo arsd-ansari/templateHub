@@ -30,7 +30,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "GST invoice, RCM bill format (supplier does not collect GST), RCM self invoice for unregistered suppliers, and an RCM payment voucher — Excel and Google Sheets files with live CGST, SGST, and IGST formulas.",
     intro: [
       "Under Indian GST law, every registered business must issue invoices in a specific format — with your GSTIN, place of supply, HSN/SAC codes, and the correct CGST/SGST or IGST split. Get the format wrong and your customers can be denied Input Tax Credit; get it right and you stay audit-ready with no extra effort.",
-      "These GST templates give you compliant formats out of the box. Every field required by CGST Rule 46 is included, and the tax maths (CGST, SGST, IGST, totals) is done by live formulas — you enter the item, quantity, and rate and the invoice completes itself. Start with the GST Invoice Template for registered sales. Use the RCM bill format when a registered GTA must not collect the tax. Use the RCM tax invoice format when another registered supplier — the sample is a firm of advocates billing legal services — must show GST without collecting it. Use the RCM invoice format (self invoice) only when the supplier is unregistered and GST is payable by you. Use the URD purchase bill when that supplier simply bills you and no GST is charged. Use the RCM payment voucher on the day you pay a reverse-charge supply. All templates work in Excel, Google Sheets, and LibreOffice."
+      "These GST templates give you compliant formats out of the box. Every field required by CGST Rule 46 is included, and the tax maths (CGST, SGST, IGST, totals) is done by live formulas — you enter the item, quantity, and rate and the invoice completes itself. Start with the GST Invoice Template for registered sales. Use the RCM bill format when a registered GTA must not collect the tax. Use the RCM tax invoice format when another registered supplier — the sample is a firm of advocates billing legal services — must show GST without collecting it. Use the RCM invoice format (self invoice) only when the supplier is unregistered and GST is payable by you. Use the URD purchase bill when that supplier simply bills you and no GST is charged. Use the RCM payment voucher on the day you pay a reverse-charge supply. For a quick split without opening Excel, use the GST calculator. If you are unsure which document to raise, use self invoice vs supplier bill. GSTR-3B working paper and the ITC register are in the paid GST pack, not on these free pages. All templates work in Excel, Google Sheets, and LibreOffice."
     ],
     whatToLookFor: [
       "Includes all fields mandated by CGST Rule 46 (GSTIN, invoice number, place of supply, HSN/SAC)",
@@ -54,7 +54,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Do these templates work for both intra-state (CGST + SGST) and inter-state (IGST) sales?",
         answer:
-          "The standard GST Invoice Template covers intra-state (CGST + SGST) out of the box. For inter-state IGST, you can either rename the tax column to IGST and use the full rate, or use a dedicated IGST-format variant. The templates are designed to be easy to adapt to either scenario."
+          "The standard GST Invoice Template covers intra-state (CGST + SGST) out of the box. For a dedicated inter-state IGST invoice, use the paid GST pack. You can also rename a tax column to IGST and use the full rate on the free file."
       },
       {
         question: "When do I need to raise a self invoice under GST?",
@@ -67,10 +67,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "accounting-templates": {
     longDescription:
-      "Bookkeeping, invoicing, cash books, profit and loss statements, and receipt templates for small businesses, freelancers, and accountants in Excel and Google Sheets.",
+      "Bookkeeping, invoicing, cash books, profit and loss statements, debtors ageing, bank reconciliation, TDS 26Q worksheets, and receipt templates for small businesses, freelancers, and accountants in Excel and Google Sheets.",
     intro: [
       "Every business needs three basic accounting records: who owes what (invoices), where money went in and out (cash book), and whether the business actually made money (profit and loss). This category gives you a working template for each — with live formulas so totals, balances, and net profit calculate as you enter data.",
-      "These templates are designed for small businesses, freelancers, consultants, and anyone who wants clean books without paying for accounting software. Use them stand-alone, or as a pipeline: invoice a client → log the receipt in the cash book → summarise everything at month-end in the P&L."
+      "These templates are designed for small businesses, freelancers, consultants, and anyone who wants clean books without paying for accounting software. Use them stand-alone, or as a pipeline: invoice a client → log the receipt in the cash book → summarise everything at month-end in the P&L. Add a debtors ageing sheet to chase overdue invoices, a bank reconciliation to match the cash book to the statement, and a TDS 26Q worksheet before you file the quarterly return. GSTR-3B working paper and the ITC register are not free — they are in the GST pack."
     ],
     whatToLookFor: [
       "Live formulas — running balance, subtotals, tax, and grand total update automatically",
@@ -84,7 +84,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Which accounting template should a small business start with?",
         answer:
-          "Start with three: an Invoice Template (to bill customers), a Cash Book Template (to record daily receipts and payments with a running balance), and a Profit and Loss Statement (to summarise revenue vs expenses monthly). Together these cover 90% of what a small business needs before graduating to accounting software."
+          "Start with three: an Invoice Template (to bill customers), a Cash Book Template (to record daily receipts and payments with a running balance), and a Profit and Loss Statement (to summarise revenue vs expenses monthly). Add debtors ageing if customers pay late, and bank reconciliation at month-end. Together these cover most of what a small business needs before graduating to accounting software."
       },
       {
         question: "Do I need Tally or Zoho Books, or is Excel enough?",

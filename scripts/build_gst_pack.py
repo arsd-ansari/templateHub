@@ -8,6 +8,8 @@ Output:
   content/packs/gst-invoice-igst-template.xlsx
   content/packs/gta-freight-worked-example.xlsx
   content/packs/rcm-document-register.xlsx
+  content/packs/gstr-3b-working-sheet.xlsx
+  content/packs/itc-register.xlsx
   content/packs/th-gst-pack-k8m2n4p6q8r0.zip
 """
 
@@ -244,6 +246,134 @@ def write_register(path: Path) -> None:
     wb.save(path)
 
 
+def write_gstr3b(path: Path) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "GSTR-3B working"
+    ws.sheet_view.showGridLines = False
+    for i, w in enumerate([48, 16, 14, 14, 14], start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+
+    ws.merge_cells("A1:E1")
+    style(ws, "A1", value="GSTR-3B WORKING SHEET", bold=True, size=18, color=WHITE, fill=BRAND, align="center")
+    ws.row_dimensions[1].height = 30
+    ws.merge_cells("A2:E2")
+    style(ws, "A2", value="Working paper for one tax period. Not a filed return. Confirm tables with your CA.", italic=True, size=10)
+
+    style(ws, "A3", value="GSTIN / legal name", bold=True, fill=BRAND_LIGHT, border=True)
+    style(ws, "B3", value="[Your GSTIN]", border=True)
+    style(ws, "C3", value="Period", bold=True, fill=BRAND_LIGHT, border=True)
+    style(ws, "D3", value="Nov-2026", border=True)
+
+    headers = ["Line", "Taxable value", "IGST", "CGST", "SGST"]
+    for i, header in enumerate(headers, start=1):
+        style(ws, f"{get_column_letter(i)}5", value=header, bold=True, color=WHITE, fill=BRAND, align="center", border=True)
+
+    rows = [
+        ("3.1 (a) Outward taxable supplies (other than zero rated, nil, exempt)", 240000, 0, 21600, 21600),
+        ("3.1 (b) Outward zero rated", 0, 0, 0, 0),
+        ("3.1 (c) Other outward (nil / exempt)", 0, 0, 0, 0),
+        ("3.1 (d) Inward supplies liable to reverse charge", 18500, 0, 462.5, 462.5),
+        ("4A (3) ITC on reverse charge", None, 0, 462.5, 462.5),
+        ("4A (5) All other ITC (inward invoices)", None, 0, 9000, 9000),
+        ("4B ITC reversed", None, 0, 0, 0),
+    ]
+    for i, (label, taxable, igst, cgst, sgst) in enumerate(rows):
+        r = 6 + i
+        style(ws, f"A{r}", value=label, border=True, wrap=True)
+        style(ws, f"B{r}", value=taxable if taxable is not None else None, border=True, align="right", number_format=money_fmt)
+        style(ws, f"C{r}", value=igst, border=True, align="right", number_format=money_fmt)
+        style(ws, f"D{r}", value=cgst, border=True, align="right", number_format=money_fmt)
+        style(ws, f"E{r}", value=sgst, border=True, align="right", number_format=money_fmt)
+        ws.row_dimensions[r].height = 28
+
+    style(ws, "A13", value="Net GST payable (cash ledger) — outward tax + RCM − net ITC", bold=True, fill=BRAND_LIGHT, border=True, wrap=True)
+    style(ws, "C13", value="=C6+C9-C10-C11+C12", bold=True, fill=BRAND_LIGHT, border=True, align="right", number_format=money_fmt)
+    style(ws, "D13", value="=D6+D9-D10-D11+D12", bold=True, fill=BRAND_LIGHT, border=True, align="right", number_format=money_fmt)
+    style(ws, "E13", value="=E6+E9-E10-E11+E12", bold=True, fill=BRAND_LIGHT, border=True, align="right", number_format=money_fmt)
+    ws.merge_cells("A14:E14")
+    style(
+        ws,
+        "A14",
+        value="Sample: sales ₹2,40,000 at 18% plus GTA RCM ₹18,500 at 5%. RCM ₹925 is paid in cash and claimed as ITC in 4A(3) in the same month. Do not use ITC to pay the RCM line.",
+        italic=True,
+        size=10,
+        wrap=True,
+    )
+    ws.row_dimensions[14].height = 36
+    wb.save(path)
+
+
+def write_itc_register(path: Path) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "ITC register"
+    ws.sheet_view.showGridLines = False
+    widths = [12, 16, 16, 24, 12, 14, 12, 12, 12, 12, 14, 12]
+    for i, w in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+
+    ws.merge_cells("A1:L1")
+    style(ws, "A1", value="ITC REGISTER (INWARD)", bold=True, size=18, color=WHITE, fill=BRAND, align="center")
+    ws.merge_cells("A2:L2")
+    style(ws, "A2", value="Invoice-wise input tax. Tick GSTR-2B. Claim in GSTR-3B Table 4. Not a substitute for the return.", italic=True, size=10)
+
+    headers = [
+        "Date",
+        "Invoice No.",
+        "Supplier GSTIN",
+        "Supplier",
+        "HSN/SAC",
+        "Taxable",
+        "IGST",
+        "CGST",
+        "SGST",
+        "2B match",
+        "3B month",
+        "Eligible",
+    ]
+    for i, header in enumerate(headers, start=1):
+        style(ws, f"{get_column_letter(i)}4", value=header, bold=True, color=WHITE, fill=BRAND, align="center", border=True)
+
+    samples = [
+        ("2026-11-04", "PI-118", "27AABCU9603R1ZM", "Metro Steel", "7214", 50000, 0, 4500, 4500, "Y", "Nov-2026", 9000),
+        ("2026-11-12", "SI-014", "", "Local GTA (RCM)", "9965", 18500, 0, 462.5, 462.5, "Y", "Nov-2026", 925),
+        ("2026-11-20", "PI-204", "24AADCD1234F1Z5", "Office Mart", "8471", 12000, 0, 1080, 1080, "N", "", 0),
+    ]
+    first, n = 5, 20
+    last = first + n - 1
+    for offset, row in enumerate(range(first, last + 1)):
+        sample = samples[offset] if offset < len(samples) else None
+        style(ws, f"A{row}", value=sample[0] if sample else None, border=True, align="center")
+        style(ws, f"B{row}", value=sample[1] if sample else None, border=True)
+        style(ws, f"C{row}", value=sample[2] if sample else None, border=True)
+        style(ws, f"D{row}", value=sample[3] if sample else None, border=True)
+        style(ws, f"E{row}", value=sample[4] if sample else None, border=True)
+        style(ws, f"F{row}", value=sample[5] if sample else None, border=True, align="right", number_format=money_fmt)
+        style(ws, f"G{row}", value=sample[6] if sample else None, border=True, align="right", number_format=money_fmt)
+        style(ws, f"H{row}", value=sample[7] if sample else None, border=True, align="right", number_format=money_fmt)
+        style(ws, f"I{row}", value=sample[8] if sample else None, border=True, align="right", number_format=money_fmt)
+        style(ws, f"J{row}", value=sample[9] if sample else None, border=True, align="center")
+        style(ws, f"K{row}", value=sample[10] if sample else None, border=True, align="center")
+        style(ws, f"L{row}", value=f'=IF(F{row}="","",IF(J{row}="Y",G{row}+H{row}+I{row},0))', border=True, align="right", number_format=money_fmt)
+
+    total = last + 1
+    style(ws, f"A{total}", value="Totals", bold=True, fill=GREY, border=True)
+    for col in "FGHI":
+        style(ws, f"{col}{total}", value=f"=SUM({col}{first}:{col}{last})", bold=True, fill=GREY, border=True, align="right", number_format=money_fmt)
+    style(ws, f"L{total}", value=f"=SUM(L{first}:L{last})", bold=True, fill=GREY, border=True, align="right", number_format=money_fmt)
+    ws.merge_cells(f"A{total + 2}:L{total + 2}")
+    style(
+        ws,
+        f"A{total + 2}",
+        value="Row SI-014 is RCM GTA: tax is paid in cash then claimed as ITC. Row PI-204 is unmatched in 2B so eligible ITC stays 0 until it appears.",
+        italic=True,
+        size=10,
+        wrap=True,
+    )
+    wb.save(path)
+
+
 GUIDE = """TemplateHub GST Pack (paid extras only)
 =======================================
 This zip does NOT include the free site files. Those stay free:
@@ -260,6 +390,11 @@ WHAT IS IN THIS ZIP (not on the free pages)
    vs what you pay the government, and the GSTR-3B tables.
 3. 03-rcm-document-register.xlsx
    Year log that joins Self Invoice No. and Payment Voucher No.
+4. 04-gstr-3b-working-sheet.xlsx
+   One-month GSTR-3B working paper (3.1 and Table 4). Sample includes
+   the GTA RCM line. Not a filed return.
+5. 05-itc-register.xlsx
+   Invoice-wise inward ITC with GSTR-2B match and eligible total.
 
 HOW TO USE WITH THE FREE FILES
 - Intra-state sale → free GST invoice.
@@ -267,6 +402,7 @@ HOW TO USE WITH THE FREE FILES
 - Unregistered inward supply → free self invoice (SI-xxx) + free payment
   voucher (PV-xxx). Copy SI-014 / PV-014 from file 02 as a worked pattern.
 - Log every RCM pair on file 03 the same day.
+- After month-end, copy RCM and purchase tax into files 04 and 05.
 - Pay RCM GST from the electronic cash ledger. Do not add GST to the supplier NEFT.
 
 This pack is a spreadsheet kit, not legal advice. Confirm rates (especially GTA
@@ -281,15 +417,21 @@ def main() -> None:
     igst = PACK_DIR / "gst-invoice-igst-template.xlsx"
     gta = PACK_DIR / "gta-freight-worked-example.xlsx"
     reg = PACK_DIR / "rcm-document-register.xlsx"
+    gstr3b = PACK_DIR / "gstr-3b-working-sheet.xlsx"
+    itc = PACK_DIR / "itc-register.xlsx"
     write_igst_invoice(igst)
     write_gta_example(gta)
     write_register(reg)
+    write_gstr3b(gstr3b)
+    write_itc_register(itc)
 
     zip_path = PACK_DIR / ZIP_NAME
     files = [
         (igst, "01-gst-invoice-igst-template.xlsx"),
         (gta, "02-gta-freight-worked-example.xlsx"),
         (reg, "03-rcm-document-register.xlsx"),
+        (gstr3b, "04-gstr-3b-working-sheet.xlsx"),
+        (itc, "05-itc-register.xlsx"),
     ]
     missing = [str(src) for src, _ in files if not src.exists()]
     if missing:

@@ -1537,6 +1537,259 @@ For step-by-step guidance, read: [How to Track Business Expenses in Excel](/blog
       create: { slug: "profit-and-loss-statement", ...plData }
     });
 
+    const ageingData = {
+      title: "Debtors Ageing Template (Accounts Receivable)",
+      description:
+        "Free debtors ageing template for Excel and Google Sheets. Enter invoices, due dates, and receipts. Ageing buckets (not due, 0–30, 31–60, 61–90, 90+) calculate from the statement date.",
+      content: `This free **debtors ageing template** (also searched as an accounts receivable ageing report) lists who still owes you. Ageing is the statement date minus each due date. A negative days figure sits in **Not due**. Positive days fall into **0–30**, **31–60**, **61–90**, or **90+**. Chase 90+ first.
+
+## Sample on the sheet (statement date 07-12-2026)
+
+- **INV-041 Mehta Traders** — ₹47,200 due 20-11-2026. Days = 17. Whole balance in 0–30.
+- **INV-048 Rao Electricals** — ₹31,860 due 13-12-2026. Days = −6. Whole balance in Not due.
+- **INV-052 Iyer & Co.** — ₹70,800 billed, ₹20,000 received, balance ₹50,800 due 25-10-2026. Days = 43. Whole balance in 31–60.
+
+Balance on every row must equal Not due + 0–30 + 31–60 + 61–90 + 90+. Change the statement date in cell E3 and the buckets move.
+
+## How to use it
+
+1. Download the file and open it in Excel, Google Sheets, or LibreOffice.
+2. Set your business name and the statement date.
+3. Replace the sample invoices. Leave unused rows blank.
+4. Enter amount received. Balance and days fill in.
+5. Total the 90+ column and call those customers first.
+
+## Related files
+
+Match collections to the bank with the [bank reconciliation template](/templates/bank-reconciliation-template). For the month's profit, use the [profit and loss excel template](/templates/profit-and-loss-statement). GST invoices that created these debtors are on the [GST invoice template](/templates/gst-invoice-template).`,
+      fileUrl: "/files/debtors-ageing-template.xlsx",
+      thumbnailUrl: null,
+      categoryId: accountingCategory.id,
+      seoTitle: "Debtors Ageing Template in Excel — Free Download",
+      seoDescription:
+        "Free debtors ageing template (accounts receivable ageing) in Excel. Not due, 0–30, 31–60, 61–90, and 90+ buckets calculate from the statement date.",
+      features: [
+        "Ageing from statement date vs due date",
+        "Buckets: Not due, 0–30, 31–60, 61–90, 90+",
+        "Balance = amount minus received",
+        "Sample invoices you can overwrite",
+        "Works in Excel, Google Sheets and LibreOffice"
+      ],
+      instructions: [
+        "Download the file and open it in Excel, Google Sheets, or LibreOffice.",
+        "Set the business name and the statement date in row 3.",
+        "Replace sample invoice numbers, customers, dates, and amounts.",
+        "Enter amounts received. Balance, days, and buckets fill in.",
+        "Use the Totals row. Chase the 90+ column first.",
+        "Leave unused rows blank so formulas stay empty."
+      ],
+      faqs: [
+        {
+          question: "Is this debtors ageing template free?",
+          answer: "Yes. It is free to download and edit for personal and business use."
+        },
+        {
+          question: "How is ageing calculated?",
+          answer:
+            "Days = statement date minus due date. Negative days go to Not due. 0–30, 31–60, 61–90, and over 90 days each have their own column. The full balance sits in one bucket."
+        },
+        {
+          question: "Does it work in Google Sheets?",
+          answer: "Yes. Upload the file to Google Sheets and the formulas carry over."
+        },
+        {
+          question: "Is this the same as accounts receivable ageing?",
+          answer:
+            "Yes. Debtors ageing and accounts receivable ageing are the same report. This file uses Indian labels (debtors) and rupee sample amounts."
+        }
+      ]
+    };
+    await prisma.template.upsert({
+      where: { slug: "debtors-ageing-template" },
+      update: {
+        title: ageingData.title,
+        description: ageingData.description,
+        content: ageingData.content,
+        fileUrl: ageingData.fileUrl,
+        seoTitle: ageingData.seoTitle,
+        seoDescription: ageingData.seoDescription,
+        features: ageingData.features,
+        instructions: ageingData.instructions,
+        faqs: ageingData.faqs
+      },
+      create: { slug: "debtors-ageing-template", ...ageingData }
+    });
+
+    const bankRecData = {
+      title: "Bank Reconciliation Template",
+      description:
+        "Free bank reconciliation template for Excel and Google Sheets. Adjust the cash book and the bank statement until the difference is zero.",
+      content: `This free **bank reconciliation template** brings the cash book and the bank statement to the same figure. Start from the cash book closing balance, add interest the bank credited, subtract bank charges, then adjust the statement for deposits in transit and cheques that have not cleared. Cell **B14** must be **0**.
+
+## Sample on the sheet (statement date 30-11-2026)
+
+- Cash book closing balance ₹1,36,500
+- Add interest credited ₹420
+- Less bank charges ₹118
+- Adjusted cash book ₹1,36,802
+- Bank statement ₹1,37,914
+- Add deposits in transit ₹31,860 + ₹1,028 = ₹32,888
+- Less uncleared cheques ₹25,000 + ₹9,000 = ₹34,000
+- Adjusted bank ₹1,36,802
+- Difference ₹0
+
+When B14 is not zero, a row is missing or a figure is typed twice. Post bank charges and interest into the cash book, then refresh this sheet.
+
+## How to use it
+
+1. Download the file and open it in Excel, Google Sheets, or LibreOffice.
+2. Enter the cash book closing balance and the bank statement balance.
+3. List uncleared cheques in column A/B and deposits in transit in column C/D.
+4. Type interest and bank charges from the statement.
+5. Check that B14 is 0 before you close the month.
+
+## Related files
+
+Daily cash is on the [cash book template](/templates/cash-book-template). Overdue customers are on the [debtors ageing template](/templates/debtors-ageing-template).`,
+      fileUrl: "/files/bank-reconciliation-template.xlsx",
+      thumbnailUrl: null,
+      categoryId: accountingCategory.id,
+      seoTitle: "Bank Reconciliation Template in Excel — Free Download",
+      seoDescription:
+        "Free bank reconciliation template in Excel. Adjust cash book and bank statement until the difference is zero. Sample figures included.",
+      features: [
+        "Adjusted cash book vs adjusted bank",
+        "Uncleared cheques and deposits in transit lists",
+        "Difference cell that must be 0",
+        "Sample figures that already reconcile",
+        "Works in Excel, Google Sheets and LibreOffice"
+      ],
+      instructions: [
+        "Download the file and open it in Excel, Google Sheets, or LibreOffice.",
+        "Enter the business name and statement date.",
+        "Type the cash book closing balance and the bank statement balance.",
+        "Add interest credited and bank charges from the statement.",
+        "List uncleared cheques and deposits in transit.",
+        "Confirm cell B14 is 0 before you close the month."
+      ],
+      faqs: [
+        {
+          question: "Is this bank reconciliation template free?",
+          answer: "Yes. It is free to download and edit for personal and business use."
+        },
+        {
+          question: "What does a difference of zero mean?",
+          answer:
+            "Cell B14 is adjusted cash book minus adjusted bank. When it is 0, every timing difference is listed and the two records agree. If it is not 0, a cheque, deposit, charge, or interest line is missing or duplicated."
+        },
+        {
+          question: "Does it work in Google Sheets?",
+          answer: "Yes. Upload the file to Google Sheets and the formulas carry over."
+        }
+      ]
+    };
+    await prisma.template.upsert({
+      where: { slug: "bank-reconciliation-template" },
+      update: {
+        title: bankRecData.title,
+        description: bankRecData.description,
+        content: bankRecData.content,
+        fileUrl: bankRecData.fileUrl,
+        seoTitle: bankRecData.seoTitle,
+        seoDescription: bankRecData.seoDescription,
+        features: bankRecData.features,
+        instructions: bankRecData.instructions,
+        faqs: bankRecData.faqs
+      },
+      create: { slug: "bank-reconciliation-template", ...bankRecData }
+    });
+
+    const tdsData = {
+      title: "TDS 26Q Worksheet (Excel)",
+      description:
+        "Free TDS 26Q worksheet for Excel and Google Sheets. Log each deduction (194C, 194J, 194H). TDS = ROUND(amount × rate / 100). Totals help you check Form 26Q.",
+      content: `This free **TDS 26Q worksheet** is a log of tax deducted at source on payments **other than salary**. Form 24Q is salary. Form 26Q is contractors, professional fees, commission, rent, and similar sections. The sheet is not the filed return. Confirm section and rate with your CA.
+
+TDS on each row is \`ROUND(amount × rate / 100, 0)\` — Indian TDS is usually a whole rupee.
+
+## Sample on the sheet (Q3 FY 2026-27)
+
+- **194C** Patel Contractors — ₹85,000 at 1% → TDS ₹850
+- **194J** Mehta & Associates — ₹45,000 at 10% → TDS ₹4,500
+- **194H** Orbit Media — ₹12,000 at 5% → TDS ₹600
+- **Total TDS** ₹5,950
+
+Deposit TDS by the 7th of the next month (or the next working day). Enter challan number, BSR code, and challan date on the same row.
+
+## How to use it
+
+1. Download the file and open it in Excel, Google Sheets, or LibreOffice.
+2. Put your TAN and the quarter at the top.
+3. One row per payment: date, deductee, PAN, section, nature, amount, rate.
+4. TDS fills in. Add challan details when you deposit.
+5. Use the totals when you fill Form 26Q.
+
+## Related files
+
+Contractor and professional bills still need a [GST invoice](/templates/gst-invoice-template) or an [RCM self invoice](/templates/self-invoice-rcm-template) when reverse charge applies. GSTR-3B is a GST return, not TDS — the GSTR-3B working sheet is in the [GST pack](/pack/gst-compliance).`,
+      fileUrl: "/files/tds-26q-worksheet.xlsx",
+      thumbnailUrl: null,
+      categoryId: accountingCategory.id,
+      seoTitle: "TDS 26Q Worksheet in Excel — Free Download",
+      seoDescription:
+        "Free TDS 26Q worksheet in Excel. Log 194C, 194J, 194H deductions. TDS rounds amount × rate / 100. Totals for your quarterly Form 26Q check.",
+      features: [
+        "TDS formula: ROUND(amount × rate / 100)",
+        "Columns for section, PAN, challan no., BSR, date",
+        "Sample 194C, 194J, and 194H rows",
+        "Quarter totals for Form 26Q",
+        "Works in Excel, Google Sheets and LibreOffice"
+      ],
+      instructions: [
+        "Download the file and open it in Excel, Google Sheets, or LibreOffice.",
+        "Enter your TAN and the quarter.",
+        "Add one row per deduction: date, deductee, PAN, section, nature, amount, rate.",
+        "TDS calculates automatically as a whole rupee.",
+        "Fill challan number, BSR code, and challan date after you deposit.",
+        "Copy the totals when you prepare Form 26Q. Confirm rates with your CA."
+      ],
+      faqs: [
+        {
+          question: "Is this 26Q worksheet free?",
+          answer: "Yes. It is free to download and edit for personal and business use."
+        },
+        {
+          question: "Is this Form 26Q itself?",
+          answer:
+            "No. This is a working paper. Form 26Q is filed on the income-tax portal. Use the totals here to check the return before you submit it."
+        },
+        {
+          question: "Why is TDS rounded to a whole rupee?",
+          answer:
+            "Rule: TDS = ROUND(amount × rate / 100, 0). The sheet follows that. Confirm the section (194C, 194J, 194H, 194I, and others) and the rate with your CA — rates change."
+        },
+        {
+          question: "Does it work in Google Sheets?",
+          answer: "Yes. Upload the file to Google Sheets and the formulas carry over."
+        }
+      ]
+    };
+    await prisma.template.upsert({
+      where: { slug: "tds-26q-worksheet" },
+      update: {
+        title: tdsData.title,
+        description: tdsData.description,
+        content: tdsData.content,
+        fileUrl: tdsData.fileUrl,
+        seoTitle: tdsData.seoTitle,
+        seoDescription: tdsData.seoDescription,
+        features: tdsData.features,
+        instructions: tdsData.instructions,
+        faqs: tdsData.faqs
+      },
+      create: { slug: "tds-26q-worksheet", ...tdsData }
+    });
+
     const rentReceiptData = {
       title: "Rent Receipt Template for HRA (India)",
       description:
@@ -3332,6 +3585,64 @@ Either approach works. Many couples budget the honeymoon separately because it's
       where: { slug: "how-to-make-wedding-budget-in-excel" },
       update: { content: weddingBudgetPostData.content, seoTitle: weddingBudgetPostData.seoTitle, seoDescription: weddingBudgetPostData.seoDescription },
       create: { slug: "how-to-make-wedding-budget-in-excel", ...weddingBudgetPostData }
+    });
+
+    const gstr3bPostContent = `GSTR-3B is the monthly (or quarterly) GST summary return. A working sheet is not the filed return. It is the paper you use to check Table 3.1 and Table 4 before you type numbers on the portal.
+
+This guide uses one sample month: sales ₹2,40,000 at 18%, plus GTA freight ₹18,500 at 5% under reverse charge.
+
+## The two tables that matter
+
+- **Table 3.1 (a)** — outward taxable supplies. On the sample that is CGST ₹21,600 and SGST ₹21,600.
+- **Table 3.1 (d)** — inward supplies liable to reverse charge. GTA ₹18,500 at 5% is CGST ₹462.50 and SGST ₹462.50. You pay this from the **electronic cash ledger**. You cannot pay the RCM line with ITC.
+- **Table 4A (3)** — ITC on reverse charge. The same ₹925 can be claimed as ITC in the same month if the documents are in order.
+- **Table 4A (5)** — other ITC from inward invoices that appear in GSTR-2B.
+
+Net cash GST on the sample is outward tax + RCM − net ITC.
+
+## Do not mix documents
+
+- A registered sale uses a [GST tax invoice](/templates/gst-invoice-template).
+- An unregistered reverse-charge purchase uses a [self invoice](/templates/self-invoice-rcm-template) and a [payment voucher](/templates/rcm-payment-voucher-template).
+- A registered GTA that must not collect GST uses the [RCM bill format](/templates/rcm-bill-format). You still pay the tax.
+
+Unsure which of those three you need? Use [self invoice vs supplier bill](/tools/rcm-decision). Split a rate with the [GST calculator](/tools/gst-calculator).
+
+## Where the Excel working paper lives
+
+The GSTR-3B working sheet and the invoice-wise ITC register are **not** free downloads. They are extras in the [₹299 GST pack](/pack/gst-compliance), with the IGST invoice, the filled GTA example, and the SI/PV register. The free invoice files stay free.
+
+## Summary
+
+Fill 3.1 from sales and RCM documents. Fill Table 4 from the ITC register after you tick GSTR-2B. Pay RCM in cash. Claim that RCM as ITC separately. Confirm the month with your CA before you file.
+
+## FAQ
+
+### Can I pay reverse charge GST using ITC?
+No. Reverse charge in Table 3.1(d) is paid from the electronic cash ledger. You may claim the same tax as ITC in Table 4 in the same month if you are eligible.
+
+### Is a GSTR-3B working sheet the filed return?
+No. It is a spreadsheet check. You still file GSTR-3B on the GST portal.
+
+### What is an ITC register?
+A row per inward invoice with taxable value, IGST/CGST/SGST, whether it matches GSTR-2B, and eligible ITC. Unmatched 2B rows stay at zero until they appear.`;
+
+    const gstr3bPostData = {
+      title: "How to Prepare a GSTR-3B Working Sheet in Excel",
+      excerpt:
+        "Fill GSTR-3B Table 3.1 and Table 4 from sales, RCM, and ITC. Sample: sales ₹2,40,000 at 18% plus GTA ₹18,500 at 5%. Working sheet is in the GST pack.",
+      content: gstr3bPostContent,
+      featuredImage: null,
+      categoryId: guidesCategory.id,
+      seoTitle: "GSTR-3B Working Sheet in Excel (Table 3.1 and ITC)",
+      seoDescription:
+        "How to prepare a GSTR-3B working sheet in Excel — Table 3.1(d) reverse charge, Table 4 ITC, and why RCM is paid in cash. Sample GTA ₹18,500 at 5%.",
+      published: true
+    };
+    await prisma.blogPost.upsert({
+      where: { slug: "how-to-prepare-gstr-3b-working-sheet-in-excel" },
+      update: { content: gstr3bPostData.content, seoTitle: gstr3bPostData.seoTitle, seoDescription: gstr3bPostData.seoDescription },
+      create: { slug: "how-to-prepare-gstr-3b-working-sheet-in-excel", ...gstr3bPostData }
     });
   }
 

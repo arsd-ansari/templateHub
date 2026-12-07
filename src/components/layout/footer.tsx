@@ -25,6 +25,12 @@ export function Footer() {
             <Link href="/pack/gst-compliance" className="hover:text-[var(--foreground)]">
               GST pack ₹299
             </Link>
+            <Link href="/tools/gst-calculator" className="hover:text-[var(--foreground)]">
+              GST calculator
+            </Link>
+            <Link href="/tools/rcm-decision" className="hover:text-[var(--foreground)]">
+              Self invoice vs supplier bill
+            </Link>
             <Link href="/how-we-build" className="hover:text-[var(--foreground)]">
               How we build templates
             </Link>

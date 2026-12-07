@@ -32,7 +32,7 @@ const HOME_FAQS = [
   },
   {
     question: "What kinds of templates are available?",
-    answer: "TemplateHub focuses on business-critical spreadsheets: GST invoices, RCM invoice format (self invoice) and payment vouchers for unregistered suppliers, general invoices, cash books, profit and loss statements, expense trackers, salary slips, and Excel formula guides like VLOOKUP. New templates are added regularly."
+    answer: "TemplateHub focuses on business-critical spreadsheets: GST invoices, RCM invoice format (self invoice) and payment vouchers for unregistered suppliers, general invoices, cash books, profit and loss statements, debtors ageing, bank reconciliation, TDS 26Q worksheets, expense trackers, salary slips, and Excel formula guides like VLOOKUP. There are also free GST tools for tax split and self invoice vs supplier bill."
   },
   {
     question: "Who writes the templates and guides?",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [featured, popular, categories, posts, gstInvoice, rcmInvoice, rcmBill, rcmVoucher] = await Promise.all([
+  const [featured, popular, categories, posts, gstInvoice, rcmInvoice, rcmBill, rcmVoucher, ageing, bankRec, tds] = await Promise.all([
     getTemplates({ pageSize: 6 }),
     getTopTemplates(5),
     getTemplateCategories(),
@@ -60,9 +60,13 @@ export default async function HomePage() {
     getTemplateBySlug("gst-invoice-template"),
     getTemplateBySlug("self-invoice-rcm-template"),
     getTemplateBySlug("rcm-bill-format"),
-    getTemplateBySlug("rcm-payment-voucher-template")
+    getTemplateBySlug("rcm-payment-voucher-template"),
+    getTemplateBySlug("debtors-ageing-template"),
+    getTemplateBySlug("bank-reconciliation-template"),
+    getTemplateBySlug("tds-26q-worksheet")
   ]);
   const gstPicks = [gstInvoice, rcmBill, rcmInvoice, rcmVoucher].filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const caPicks = [ageing, bankRec, tds].filter((item): item is NonNullable<typeof item> => Boolean(item));
   const liveCategories = categories.filter((category) => category._count.templates > 0);
 
   return (
@@ -103,6 +107,8 @@ export default async function HomePage() {
               <Link href="/templates/rcm-payment-voucher-template" className="text-[var(--primary)] underline-offset-4 hover:underline">RCM Payment Voucher</Link>
               <Link href="/templates/urd-purchase-bill-format" className="text-[var(--primary)] underline-offset-4 hover:underline">URD Purchase Bill</Link>
               <Link href="/categories/gst-templates" className="text-[var(--primary)] underline-offset-4 hover:underline">All GST templates</Link>
+              <Link href="/tools/gst-calculator" className="text-[var(--primary)] underline-offset-4 hover:underline">GST calculator</Link>
+              <Link href="/tools/rcm-decision" className="text-[var(--primary)] underline-offset-4 hover:underline">Self invoice vs supplier bill</Link>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild>
@@ -152,6 +158,53 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
+
+      {caPicks.length > 0 ? (
+        <section className="container py-10">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold">Accountant workbooks</h2>
+              <p className="mt-2 text-[var(--muted-foreground)]">
+                Debtors ageing, bank reconciliation, and a TDS 26Q worksheet. GSTR-3B and the ITC register stay in the paid pack.
+              </p>
+            </div>
+            <Button asChild variant="outline">
+              <Link href="/categories/accounting-templates">Accounting <ArrowRight size={16} /></Link>
+            </Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {caPicks.map((template) => <TemplateCard key={template.slug} template={template} />)}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="container py-10">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold">Free GST tools</h2>
+            <p className="mt-2 text-[var(--muted-foreground)]">
+              Split CGST, SGST, and IGST, or decide whether you need a self invoice. No Excel file required.
+            </p>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/tools">All tools <ArrowRight size={16} /></Link>
+          </Button>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link href="/tools/gst-calculator" className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 hover:bg-[var(--muted)]">
+            <div className="font-heading font-semibold">GST split calculator</div>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
+              Enter amount and rate. Intra-state splits CGST + SGST. Inter-state uses IGST. Sample default: ₹18,500 at 5%.
+            </p>
+          </Link>
+          <Link href="/tools/rcm-decision" className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 hover:bg-[var(--muted)]">
+            <div className="font-heading font-semibold">Self invoice vs supplier bill</div>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
+              Two questions. The page names the file: self invoice, RCM bill, normal GST invoice, or URD purchase bill.
+            </p>
+          </Link>
+        </div>
+      </section>
 
       <section className="container py-10">
         <div className="mb-6 flex items-end justify-between gap-4">

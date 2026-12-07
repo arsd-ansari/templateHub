@@ -9,15 +9,9 @@ import { razorpayConfigured } from "@/lib/razorpay";
 export const metadata: Metadata = {
   title: "GST Compliance Excel Pack — ₹299",
   description:
-    "Paid extras only: IGST invoice, filled GTA RCM example, and SI/PV register. The free GST files stay free and are not in this zip.",
+    "Paid extras only: IGST invoice, filled GTA RCM example, SI/PV register, GSTR-3B working sheet, and ITC register. The free GST files stay free and are not in this zip.",
   alternates: { canonical: GST_PACK.href }
 };
-
-const INCLUDED = [
-  { name: "Inter-state IGST tax invoice", note: "One IGST column. Use when the buyer is in another state." },
-  { name: "Filled GTA freight example (₹18,500 at 5%)", note: "Shows cash to the GTA vs cash to the government, plus GSTR-3B tables." },
-  { name: "RCM document register", note: "Year log that joins Self Invoice No. and Payment Voucher No." }
-];
 
 const FREE = [
   { name: "GST tax invoice (CGST + SGST)", href: "/templates/gst-invoice-template" },
@@ -34,7 +28,7 @@ export default function GstPackPage() {
           "@type": "Product",
           name: GST_PACK.title,
           description:
-            "Paid extras only: IGST invoice, GTA worked example, and RCM register. Free GST files are not included.",
+            "Paid extras only: IGST invoice, GTA worked example, RCM register, GSTR-3B working sheet, and ITC register. Free GST files are not included.",
           url: `${SITE_URL}${GST_PACK.href}`,
           offers: {
             "@type": "Offer",
@@ -49,12 +43,12 @@ export default function GstPackPage() {
       </p>
       <h1 className="mt-4 text-4xl font-bold leading-tight">{GST_PACK.title}</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--muted-foreground)]">
-        ₹{GST_PACK.priceInr} once for files that are <strong>not</strong> on the free pages: an IGST invoice, a filled GTA example, and an RCM register. The usual GST invoice, RCM self invoice, and payment voucher stay free — they are not in this zip.
+        ₹{GST_PACK.priceInr} once for files that are <strong>not</strong> on the free pages: an IGST invoice, a filled GTA example, an RCM register, a GSTR-3B working sheet, and an ITC register. The usual GST invoice, RCM self invoice, and payment voucher stay free — they are not in this zip.
       </p>
 
       <h2 className="mt-8 text-xl font-bold">In this zip</h2>
       <ul className="mt-4 grid gap-3">
-        {INCLUDED.map((item) => (
+        {GST_PACK.extras.map((item) => (
           <li key={item.name} className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm leading-6">
             <strong>{item.name}</strong>
             <span className="mt-1 block text-[var(--muted-foreground)]">{item.note}</span>
@@ -71,6 +65,14 @@ export default function GstPackPage() {
           </li>
         ))}
       </ul>
+
+      <p className="mt-6 text-sm leading-6 text-[var(--muted-foreground)]">
+        Need a quick GST split first? Use the free{" "}
+        <Link className="font-semibold text-[var(--primary)]" href="/tools/gst-calculator">GST calculator</Link>
+        {" "}or the{" "}
+        <Link className="font-semibold text-[var(--primary)]" href="/tools/rcm-decision">self invoice vs supplier bill</Link>
+        {" "}tool.
+      </p>
 
       <div className="mt-8">
         <PackCheckout paymentsReady={razorpayConfigured()} />
