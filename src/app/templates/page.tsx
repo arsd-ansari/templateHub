@@ -34,7 +34,11 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Pr
       <div className="mb-8 max-w-3xl">
         <h1 className="text-3xl font-bold">Free Excel Templates</h1>
         <p className="mt-3 leading-8 text-[var(--muted-foreground)]">
-          Download unlocked .xlsx files for GST tax invoices, Reverse Charge self invoices, cash books, profit and loss, expenses, salary slips, rent receipts, and budgets. Each file is built for one job, checked in Excel, Google Sheets, and LibreOffice, and published with a written guide — not a blank grid.
+          Download unlocked .xlsx files for GST tax invoices, Reverse Charge self invoices, cash books, profit and loss, expenses, salary slips, rent receipts, and budgets. Each file is built for one job, checked in Excel, Google Sheets, and LibreOffice, and published with a written guide — not a blank grid. For a GST split without opening Excel, use the{" "}
+          <Link href="/tools" className="text-[var(--primary)] underline-offset-4 hover:underline">
+            free tools directory
+          </Link>
+          .
         </p>
         <p className="mt-3 leading-8 text-[var(--muted-foreground)]">
           Commercial use is allowed. You do not need an account. If a formula is wrong, use the contact page and name the template URL. How files are reviewed before they go live is on the{" "}

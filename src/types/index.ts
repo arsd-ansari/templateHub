@@ -4,7 +4,7 @@ export type FaqItem = {
 };
 
 export type SearchResult = {
-  type: "template" | "blog" | "category";
+  type: "template" | "blog" | "category" | "tool";
   title: string;
   slug: string;
   description: string;

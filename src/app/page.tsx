@@ -10,8 +10,10 @@ import type { Metadata } from "next";
 import { getLatestBlogPosts } from "@/services/blog-service";
 import { getTemplateBySlug, getTemplateCategories, getTemplates, getTopTemplates } from "@/services/template-service";
 import { PackHomeSection } from "@/components/pack/pack-cta";
+import { ToolCard } from "@/components/tools/tool-card";
 import { SITE_DESCRIPTION } from "@/constants/site";
 import { categoryTint } from "@/lib/category-tint";
+import { liveTools } from "@/lib/tools";
 
 const HOME_FAQS = [
   {
@@ -32,7 +34,7 @@ const HOME_FAQS = [
   },
   {
     question: "What kinds of templates are available?",
-    answer: "TemplateHub focuses on business-critical spreadsheets: GST invoices, RCM invoice format (self invoice) and payment vouchers for unregistered suppliers, general invoices, cash books, profit and loss statements, debtors ageing, bank reconciliation, TDS 26Q worksheets, expense trackers, salary slips, and Excel formula guides like VLOOKUP. There are also free GST tools for tax split and self invoice vs supplier bill."
+    answer: "TemplateHub publishes free Excel templates and a set of live browser tools. Spreadsheets cover GST invoices, RCM self invoices and payment vouchers, cash books, profit and loss, debtors ageing, bank reconciliation, TDS 26Q, expense trackers, salary slips, and VLOOKUP practice. Live tools include a GST split calculator, reverse-charge helper, EMI, GST invoice generator, salary, attendance, and profit margin. They are helpers, not a filed return or a payslip."
   },
   {
     question: "Who writes the templates and guides?",
@@ -41,13 +43,17 @@ const HOME_FAQS = [
   {
     question: "Do you have an RCM invoice format in Excel?",
     answer: "Yes. The RCM invoice format (self invoice under GST) is for purchases from an unregistered supplier. If the supplier is registered and must not collect GST, use the RCM tax invoice format (legal services sample) or the RCM bill format (GTA freight). When you pay, use the RCM payment voucher."
+  },
+  {
+    question: "Are the online calculators free?",
+    answer: "Yes. Live tools on the Tools page are free and do not need an account. They are helpers, not a filed GST return or a payslip. Confirm rates and deductions with your CA before you pay tax or salary."
   }
 ];
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: { absolute: "TemplateHub — Free Excel Templates for GST, Invoices & Accounting" },
+  title: { absolute: "TemplateHub — Free Excel Templates and GST Calculators" },
   description: SITE_DESCRIPTION
 };
 
@@ -86,13 +92,13 @@ export default async function HomePage() {
         <div className="container grid gap-10 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--muted)] px-3 py-1 text-sm text-[var(--muted-foreground)]">
-              <Sparkles size={15} /> TemplateHub — free Excel & Google Sheets downloads
+              <Sparkles size={15} /> Free Excel templates and GST calculators — no sign-up
             </div>
             <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-              Free Excel Templates for GST, Invoices & Accounting
+              Free Excel Templates and GST Calculators
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--muted-foreground)]">
-              Download GST invoices, RCM self invoices, expense trackers, payroll, and budget spreadsheets. Every file is free .xlsx for Excel and Google Sheets.
+              Download GST invoices, RCM files, accounting workbooks, and payroll sheets. Split GST in the browser. Every template is free .xlsx for Excel and Google Sheets.
             </p>
             <form action="/search" className="mt-8 flex max-w-2xl gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] p-2">
               <Input name="q" placeholder="Search RCM invoice format, GST invoice, budget..." className="border-0 bg-transparent" />
@@ -112,10 +118,10 @@ export default async function HomePage() {
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild>
-                <Link href="/templates">Browse Templates</Link>
+                <Link href="/templates">Browse templates</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/blog">Read Guides</Link>
+                <Link href="/tools">Use free tools</Link>
               </Button>
             </div>
           </div>
@@ -181,28 +187,19 @@ export default async function HomePage() {
       <section className="container py-10">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold">Free GST tools</h2>
+            <h2 className="text-2xl font-bold">Popular free tools</h2>
             <p className="mt-2 text-[var(--muted-foreground)]">
-              Split CGST, SGST, and IGST, or decide whether you need a self invoice. No Excel file required.
+              GST split, reverse-charge helper, EMI, invoice print, salary, attendance, and profit margin. No Excel file required.
             </p>
           </div>
           <Button asChild variant="outline">
-            <Link href="/tools">All tools <ArrowRight size={16} /></Link>
+            <Link href="/tools">Tools directory <ArrowRight size={16} /></Link>
           </Button>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/tools/gst-calculator" className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 hover:bg-[var(--muted)]">
-            <div className="font-heading font-semibold">GST split calculator</div>
-            <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
-              Enter amount and rate. Intra-state splits CGST + SGST. Inter-state uses IGST. Sample default: ₹18,500 at 5%.
-            </p>
-          </Link>
-          <Link href="/tools/rcm-decision" className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 hover:bg-[var(--muted)]">
-            <div className="font-heading font-semibold">Self invoice vs supplier bill</div>
-            <p className="mt-2 text-sm leading-6 text-[var(--muted-foreground)]">
-              Two questions. The page names the file: self invoice, RCM bill, normal GST invoice, or URD purchase bill.
-            </p>
-          </Link>
+          {liveTools().map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
         </div>
       </section>
 
@@ -269,7 +266,7 @@ export default async function HomePage() {
 
       <section className="container py-12">
         <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
-        <p className="mt-2 text-[var(--muted-foreground)]">Everything you need to know about downloading and using TemplateHub Excel templates.</p>
+        <p className="mt-2 text-[var(--muted-foreground)]">Templates, GST calculators, and how the files are made.</p>
         <div className="mt-6 grid gap-3">
           {HOME_FAQS.map((faq) => (
             <details key={faq.question} className="group rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">

@@ -170,3 +170,29 @@ ins.adsbygoogle {
 ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .ad-slot,
+  .ad-placement {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

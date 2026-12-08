@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/input";
 import { globalSearch } from "@/services/search-service";
 
 export const metadata: Metadata = {
-  title: "Search Templates and Guides",
-  description: "Search Excel templates, spreadsheet guides, blog articles, and categories on TemplateHub.",
+  title: "Search Templates, Tools, and Guides",
+  description: "Search Excel templates, GST calculators, spreadsheet guides, and categories on TemplateHub.",
   robots: { index: false, follow: true }
 };
 
@@ -20,11 +20,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="container py-10">
-      <h1 className="text-3xl font-bold">Search TemplateHub</h1>
+      <h1 className="text-3xl font-bold">Search templates, tools, and guides</h1>
       <form className="mt-6 flex max-w-2xl gap-2">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" size={16} />
-          <Input name="q" defaultValue={q} placeholder="Search templates, blog posts, categories" className="pl-9" />
+          <Input name="q" defaultValue={q} placeholder="Search GST calculator, invoice template, salary slip..." className="pl-9" />
         </div>
         <Button type="submit">Search</Button>
       </form>

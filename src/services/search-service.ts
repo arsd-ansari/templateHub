@@ -1,4 +1,5 @@
 import { prisma } from "@/prisma/client";
+import { searchLiveTools } from "@/lib/tools";
 import type { SearchResult } from "@/types";
 
 export async function globalSearch(query: string): Promise<SearchResult[]> {
@@ -24,6 +25,13 @@ export async function globalSearch(query: string): Promise<SearchResult[]> {
     })
   ]);
   return [
+    ...searchLiveTools(query).map((item) => ({
+      type: "tool" as const,
+      title: item.title,
+      slug: item.slug,
+      description: item.description,
+      href: item.href
+    })),
     ...templates.map((item) => ({ type: "template" as const, title: item.title, slug: item.slug, description: item.description, href: `/templates/${item.slug}` })),
     ...posts.map((item) => ({ type: "blog" as const, title: item.title, slug: item.slug, description: item.excerpt, href: `/blog/${item.slug}` })),
     ...categories.map((item) => ({ type: "category" as const, title: item.name, slug: item.slug, description: item.description, href: `/categories/${item.slug}` }))

@@ -26,7 +26,7 @@ const bodyFont = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - Free Excel Templates and Spreadsheet Resources`,
+    default: `${SITE_NAME} - Free Excel Templates and GST Calculators`,
     template: `%s | ${SITE_NAME}`
   },
   description: SITE_DESCRIPTION,
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} - Free Excel Templates`,
+    title: `${SITE_NAME} - Free Excel Templates and GST Calculators`,
     description: SITE_DESCRIPTION,
     url: SITE_URL
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} - Free Excel Templates`,
+    title: `${SITE_NAME} - Free Excel Templates and GST Calculators`,
     description: SITE_DESCRIPTION
   },
   icons: {

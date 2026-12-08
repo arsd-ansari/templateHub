@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PackCta } from "@/components/pack/pack-cta";
 import { JsonLd } from "@/components/seo/json-ld";
+import { RelatedTools } from "@/components/tools/related-tools";
 import { SITE_URL } from "@/constants/site";
 import { RcmDecision } from "./decision";
 
@@ -25,9 +27,7 @@ export default function RcmDecisionPage() {
           offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }
         }}
       />
-      <p className="text-sm text-[var(--muted-foreground)]">
-        <Link href="/">Home</Link> / <Link href="/tools">Tools</Link> / Self invoice vs supplier bill
-      </p>
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/tools", label: "Tools" }, { label: "Self invoice vs supplier bill" }]} />
       <h1 className="mt-4 text-4xl font-bold leading-tight">Self invoice vs supplier bill</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--muted-foreground)]">
         Two questions. The page names the Excel file to download. A self invoice is only for an unregistered supplier when GST is payable by you under reverse charge.
@@ -49,6 +49,7 @@ export default function RcmDecisionPage() {
           <Link href="/pack/gst-compliance">₹299 GST pack</Link>.
         </p>
       </div>
+      <RelatedTools slug="rcm-decision" />
       <div className="mt-10">
         <PackCta />
       </div>

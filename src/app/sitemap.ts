@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/constants/site";
+import { liveTools } from "@/lib/tools";
 import { getBlogPosts } from "@/services/blog-service";
 import { getTemplateCategories, getTemplates } from "@/services/template-service";
 
@@ -11,7 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   return [
-    "", "/templates", "/tools", "/tools/gst-calculator", "/tools/rcm-decision", "/blog", "/about", "/contact", "/how-we-build", "/privacy", "/terms", "/pack/gst-compliance",
+    "", "/templates", "/tools", "/blog", "/about", "/contact", "/how-we-build", "/privacy", "/terms", "/pack/gst-compliance",
+    ...liveTools().map((tool) => tool.href),
     ...templates.items.map((item) => `/templates/${item.slug}`),
     ...posts.items.map((item) => `/blog/${item.slug}`),
     ...categories.filter((item) => item._count.templates > 0).map((item) => `/categories/${item.slug}`)
