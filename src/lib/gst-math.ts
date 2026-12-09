@@ -22,3 +22,19 @@ export function splitGst(amount: number, ratePct: number, place: GstPlace, inclu
   const sgst = round2(tax - cgst);
   return { taxable, cgst, sgst, igst: 0, tax, total: round2(taxable + cgst + sgst) };
 }
+
+export function gstLine(qty: number, rate: number, ratePct: number, place: GstPlace) {
+  if (!Number.isFinite(qty) || qty < 0 || !Number.isFinite(rate) || rate < 0) return null;
+  return splitGst(round2(qty * rate), ratePct, place, false);
+}
+
+export function sumGstSplits(splits: GstSplit[]) {
+  return {
+    taxable: round2(splits.reduce((sum, row) => sum + row.taxable, 0)),
+    cgst: round2(splits.reduce((sum, row) => sum + row.cgst, 0)),
+    sgst: round2(splits.reduce((sum, row) => sum + row.sgst, 0)),
+    igst: round2(splits.reduce((sum, row) => sum + row.igst, 0)),
+    tax: round2(splits.reduce((sum, row) => sum + row.tax, 0)),
+    total: round2(splits.reduce((sum, row) => sum + row.total, 0))
+  };
+}

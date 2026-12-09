@@ -3,7 +3,9 @@
  */
 import { calculateAttendance } from "../src/lib/attendance-math";
 import { calculateEmi } from "../src/lib/emi-math";
-import { splitGst } from "../src/lib/gst-math";
+import { summarizeExpenses } from "../src/lib/expense-math";
+import { gstLine, splitGst, sumGstSplits } from "../src/lib/gst-math";
+import { inventoryLine, summarizeInventory } from "../src/lib/inventory-math";
 import { calculateMargin, sellingPriceFromMargin } from "../src/lib/margin-math";
 import { amountInWordsInr, round2 } from "../src/lib/money";
 import { calculateSalary } from "../src/lib/salary-math";
@@ -142,6 +144,53 @@ assertTrue(
   amountInWordsInr(10623.52) === "Rupees Ten Thousand Six Hundred Twenty Three and Fifty Two Paise only"
 );
 assertTrue("Words zero", amountInWordsInr(0) === "Rupees Zero only");
+
+const quoteLine = gstLine(10, 1200, 18, "intra");
+assertTrue("Quote line exists", Boolean(quoteLine));
+if (quoteLine) {
+  assertEqual("Quote total", quoteLine.total, 14160);
+  const summed = sumGstSplits([quoteLine]);
+  assertEqual("Quote sum total", summed.total, 14160);
+}
+
+const expenses = summarizeExpenses([
+  { category: "Rent", amount: 15000 },
+  { category: "Travel", amount: 500 },
+  { category: "Office", amount: 800 }
+]);
+assertEqual("Expense total", expenses.total, 16300);
+assertEqual("Expense count", expenses.count, 3);
+assertEqual("Rent share", expenses.byCategory[0].pct, 92.02);
+
+const inv = inventoryLine({ qty: 10, cost: 80, selling: 100 });
+assertTrue("Inventory line exists", Boolean(inv));
+if (inv) {
+  assertEqual("Stock value", inv.stockValue, 800);
+  assertEqual("Sale value", inv.saleValue, 1000);
+  assertEqual("Inventory profit", inv.profit, 200);
+  assertEqual("Inventory margin", inv.marginPct, 20);
+}
+const invSum = summarizeInventory([
+  { qty: 10, cost: 80, selling: 100 },
+  { qty: 5, cost: 40, selling: 60 }
+]);
+assertTrue("Inventory summary exists", Boolean(invSum));
+if (invSum) {
+  assertEqual("Inventory stock total", invSum.stockValue, 1000);
+  assertEqual("Inventory sale total", invSum.saleValue, 1300);
+}
+
+const slip = calculateSalary({
+  basic: 15000,
+  hra: 6000,
+  other: 0,
+  capPfWages: true,
+  professionalTax: 200
+});
+assertTrue("Slip salary exists", Boolean(slip));
+if (slip) {
+  assertEqual("Slip net with TDS 500", round2(slip.inHand - 500), 18342.5);
+}
 
 if (failed > 0) {
   console.error(`\n${failed} check(s) failed`);

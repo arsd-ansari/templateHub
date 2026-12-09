@@ -5,7 +5,8 @@ const TEMPLATE_LABELS: Record<string, string> = {
   "gst-invoice-template": "GST invoice template",
   "self-invoice-rcm-template": "RCM self invoice",
   "profit-and-loss-statement": "Profit and loss statement",
-  "salary-slip-template": "Salary slip template"
+  "salary-slip-template": "Salary slip template",
+  "business-expense-tracker": "Business expense tracker"
 };
 
 export function RelatedTools({ slug }: { slug: string }) {

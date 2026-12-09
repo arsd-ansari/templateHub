@@ -119,5 +119,55 @@ export const TOOLS: CatalogTool[] = [
     status: "live",
     region: "GLOBAL",
     relatedTemplates: ["salary-slip-template"]
+  },
+  {
+    slug: "quotation-generator",
+    href: "/tools/quotation-generator",
+    title: "Quotation generator",
+    description: "Fill a GST quotation in the browser, then print. Not a tax invoice.",
+    category: "business",
+    status: "live",
+    region: "IN",
+    relatedTemplates: ["gst-invoice-template"]
+  },
+  {
+    slug: "salary-slip-generator",
+    href: "/tools/salary-slip-generator",
+    title: "Salary slip generator",
+    description: "Print a monthly salary slip with PF, ESI, and professional tax. No TDS computed.",
+    category: "hr",
+    status: "live",
+    region: "IN",
+    relatedTemplates: ["salary-slip-template"]
+  },
+  {
+    slug: "purchase-order-generator",
+    href: "/tools/purchase-order-generator",
+    title: "Purchase order generator",
+    description: "Fill a purchase order with GST split, then print. Not a tax invoice.",
+    category: "business",
+    status: "live",
+    region: "IN",
+    relatedTemplates: ["gst-invoice-template"]
+  },
+  {
+    slug: "expense-tracker",
+    href: "/tools/expense-tracker",
+    title: "Expense tracker",
+    description: "Log expenses by category in the browser and see totals. Stays on this device.",
+    category: "productivity",
+    status: "live",
+    region: "GLOBAL",
+    relatedTemplates: ["business-expense-tracker"]
+  },
+  {
+    slug: "inventory-tracker",
+    href: "/tools/inventory-tracker",
+    title: "Inventory tracker",
+    description: "Stock value, sale value, and margin from quantity, cost, and selling price.",
+    category: "inventory",
+    status: "live",
+    region: "GLOBAL",
+    relatedTemplates: ["profit-and-loss-statement"]
   }
 ];

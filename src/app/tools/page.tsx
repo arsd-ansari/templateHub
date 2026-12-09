@@ -13,7 +13,7 @@ import { filterTools, liveTools } from "@/lib/tools";
 export const metadata: Metadata = {
   title: "Free Online Calculators and GST Tools",
   description:
-    "Free GST calculator, EMI, GST invoice generator, salary, attendance, and profit margin tools. No sign-up. India-first; more calculators are built one at a time.",
+    "Free GST calculator, invoice and quotation generators, salary slip, expense tracker, and more. No sign-up. India-first; more tools are built one at a time.",
   alternates: { canonical: "/tools" }
 };
 

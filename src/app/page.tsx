@@ -34,7 +34,7 @@ const HOME_FAQS = [
   },
   {
     question: "What kinds of templates are available?",
-    answer: "TemplateHub publishes free Excel templates and a set of live browser tools. Spreadsheets cover GST invoices, RCM self invoices and payment vouchers, cash books, profit and loss, debtors ageing, bank reconciliation, TDS 26Q, expense trackers, salary slips, and VLOOKUP practice. Live tools include a GST split calculator, reverse-charge helper, EMI, GST invoice generator, salary, attendance, and profit margin. They are helpers, not a filed return or a payslip."
+    answer: "TemplateHub publishes free Excel templates and a set of live browser tools. Spreadsheets cover GST invoices, RCM self invoices and payment vouchers, cash books, profit and loss, debtors ageing, bank reconciliation, TDS 26Q, expense trackers, salary slips, and VLOOKUP practice. Live tools include GST split, reverse-charge helper, EMI, invoice, quotation, purchase order, salary slip, attendance, expense tracker, inventory tracker, and profit margin. They are helpers, not a filed return or a payslip."
   },
   {
     question: "Who writes the templates and guides?",
@@ -189,7 +189,7 @@ export default async function HomePage() {
           <div>
             <h2 className="text-2xl font-bold">Popular free tools</h2>
             <p className="mt-2 text-[var(--muted-foreground)]">
-              GST split, reverse-charge helper, EMI, invoice print, salary, attendance, and profit margin. No Excel file required.
+              GST split, invoices and quotations, salary slip, expense and inventory trackers, EMI, and margin. No Excel file required.
             </p>
           </div>
           <Button asChild variant="outline">

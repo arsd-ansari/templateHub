@@ -14,6 +14,7 @@ import { SheetPreview } from "@/components/templates/sheet-preview";
 import { ADSENSE_SLOTS, SITE_URL } from "@/constants/site";
 import { categoryTint } from "@/lib/category-tint";
 import { formatNumber } from "@/lib/utils";
+import { toolsForTemplate } from "@/lib/tools";
 import { getRelatedTemplates, getTemplateBySlug, getTemplateSlugs } from "@/services/template-service";
 import type { FaqItem } from "@/types";
 
@@ -48,6 +49,7 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
   const template = await getTemplateBySlug(slug);
   if (!template) notFound();
   const related = await getRelatedTemplates(template.categoryId, template.slug);
+  const relatedTools = toolsForTemplate(template.slug);
   const faqs = template.faqs as FaqItem[];
 
   return (
@@ -117,6 +119,11 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
             <Button asChild variant="outline" size="lg">
               <Link href="/templates">Browse more</Link>
             </Button>
+            {relatedTools.map((tool) => (
+              <Button key={tool.slug} asChild variant="outline" size="lg">
+                <Link href={tool.href}>{tool.title}</Link>
+              </Button>
+            ))}
           </div>
         </div>
         <Card className="p-6" style={{ borderTopColor: categoryTint(template.category?.slug), borderTopWidth: 4 }}>
@@ -165,6 +172,24 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
           </Card>
         </aside>
       </section>
+
+      {relatedTools.length > 0 ? (
+        <section className="py-10">
+          <h2 className="text-2xl font-bold">Related tools</h2>
+          <p className="mt-2 text-[var(--muted-foreground)]">Use these in the browser, then download the Excel file if you need a record.</p>
+          <ul className="mt-4 grid gap-2 text-sm">
+            {relatedTools.map((tool) => (
+              <li key={tool.slug}>
+                <Link className="font-semibold text-[var(--primary)]" href={tool.href}>
+                  {tool.title}
+                </Link>
+                {" — "}
+                {tool.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="py-10">
         <h2 className="text-2xl font-bold">Related Templates</h2>

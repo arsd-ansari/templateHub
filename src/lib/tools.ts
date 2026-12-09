@@ -38,3 +38,7 @@ export function filterTools({
 export function searchLiveTools(query: string) {
   return filterTools({ query, status: "live" });
 }
+
+export function toolsForTemplate(templateSlug: string) {
+  return liveTools().filter((tool) => tool.relatedTemplates.includes(templateSlug));
+}
