@@ -3056,7 +3056,7 @@ GST law does not prescribe the software. It is valid when the Rule 55 particular
       create: { slug: "how-to-create-invoice-for-free-sample-under-gst-in-excel", ...freeSamplePostData }
     });
 
-    const urdPurchasePostContent = `**The URD full form in GST is Unregistered Dealer.** URD means unregistered dealer. A URD purchase means a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. Customer type URD means the same thing: the party has no GSTIN. On a bill or in an accounting screen, URD is that status. The person is not registered under GST, so the bill cannot collect CGST, SGST, or IGST. It is not a tax rate, and it is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
+    const urdPurchasePostContent = `**The URD full form in GST is Unregistered Dealer.** URD means unregistered dealer. Customer type URD means the customer is an unregistered dealer: the buyer on the bill has no GSTIN. It names that buyer's status, not a tax rate. A URD purchase means a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. On a bill or in an accounting screen, URD is that status. The person is not registered under GST, so the bill cannot collect CGST, SGST, or IGST. It is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
 
 A **URD purchase bill format** is the bill an unregistered supplier gives you. It is also what people mean by an **unregistered purchase bill format** and, often, by an **unregistered purchase invoice format under GST**. This guide fills one in Excel and checks the arithmetic: copier paper ₹3,600, ball pens ₹500, a desktop stapler ₹700, total ₹4,800, GST nil.
 
@@ -3132,18 +3132,18 @@ A URD purchase means a purchase from an unregistered dealer. The supplier has no
 URD amount means the value of a purchase from an unregistered dealer. On the sample bill that figure is ₹4,800, the goods total the buyer pays. It is not GST, and it is not a reverse-charge tax. Record it on the [URD purchase bill format](/templates/urd-purchase-bill-format) with the GST cell at zero.
 
 ### What does customer type URD mean?
-Customer type URD means unregistered dealer. The party has no GSTIN, so they cannot collect GST under Section 32 of the CGST Act. Download the [URD purchase bill](/templates/urd-purchase-bill-format). Tax stays at zero. It is not a tax invoice, and it is not the self invoice a registered buyer issues under reverse charge.`;
+Customer type URD means the customer is an unregistered dealer. The buyer has no GSTIN. It is the customer's status on the bill, not a tax rate and not the tax amount. A registered supplier can still charge GST on that sale. When the supplier is the unregistered dealer, record the purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format) and leave tax at zero.`;
 
     const urdPurchasePostData = {
       title: "URD Full Form in GST Is Unregistered Dealer",
       excerpt:
-        "The URD full form in GST is Unregistered Dealer. A URD purchase means a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. Download the Excel purchase bill.",
+        "The URD full form in GST is Unregistered Dealer. Customer type URD means the customer is an unregistered dealer. A URD purchase means a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. Download the Excel purchase bill.",
       content: urdPurchasePostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
       seoTitle: "URD Full Form in GST Is Unregistered Dealer",
       seoDescription:
-        "URD full form in GST is Unregistered Dealer. A URD purchase means a purchase from an unregistered dealer. URD amount means that value, not a tax.",
+        "Customer type URD means the customer is an unregistered dealer. URD full form in GST is Unregistered Dealer. A URD purchase means a purchase from an unregistered dealer. URD amount means that value, not a tax.",
       published: true
     };
     await prisma.blogPost.upsert({
