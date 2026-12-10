@@ -205,8 +205,8 @@ async function main() {
     const selfInvoiceData = {
       title: "RCM Invoice Format in Excel — Self Invoice (Unregistered Supplier)",
       description:
-        "Free RCM invoice format in Excel. Self invoice for unregistered dealer purchases under GST. Auto-calculates CGST, SGST, and totals.",
-      content: `This is the self invoice under GST for Reverse Charge (RCM). Use it when you receive goods or services from an unregistered supplier and GST is payable by you as the recipient. If you searched for an [RCM invoice format](/templates/rcm-tax-invoice-format) that a registered supplier issues — the supplier does not collect the tax — that is a different file. The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
+        "RCM invoice format under GST is the self invoice the buyer issues when the supplier is unregistered. Free Excel file. Auto-calculates CGST, SGST, and totals.",
+      content: `An **RCM invoice format under GST** is the self invoice the buyer issues when the supplier is unregistered. The buyer pays the tax under reverse charge. The supplier does not collect it. If you searched for an [RCM invoice format](/templates/rcm-tax-invoice-format) that a registered supplier issues — the supplier does not collect the tax — that is a different file. The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
 
 Under Section 31(3)(f) of the CGST Act, a registered business that receives goods or services from an **unregistered supplier** (where GST is payable under Reverse Charge Mechanism) must issue a **self invoice** to itself.
 
@@ -269,7 +269,7 @@ For a regular tax invoice where the supplier is registered and charges GST, use 
       categoryId: gstCategory.id,
       seoTitle: "RCM Invoice Format in Excel — Self Invoice (Free)",
       seoDescription:
-        "Free RCM invoice format in Excel. Self invoice for unregistered dealers under GST. Auto CGST and SGST. Download .xlsx — no signup.",
+        "RCM invoice format under GST is the self invoice the buyer issues when the supplier is unregistered. Free Excel download. Auto CGST and SGST.",
       features: [
         "Fully compliant with Section 31(3)(f) of the CGST Act",
         "Auto-calculates CGST, SGST, taxable value, and grand total",
