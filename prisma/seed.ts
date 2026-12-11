@@ -206,7 +206,7 @@ async function main() {
       title: "RCM Invoice Format in Excel — Self Invoice (Unregistered Supplier)",
       description:
         "RCM invoice format under GST is the self invoice the buyer issues when the supplier is unregistered. Free Excel file. Auto-calculates CGST, SGST, and totals.",
-      content: `An **RCM invoice format under GST** is the self invoice the buyer issues when the supplier is unregistered. The buyer pays the tax under reverse charge. The supplier does not collect it. If you searched for an [RCM invoice format](/templates/rcm-tax-invoice-format) that a registered supplier issues — the supplier does not collect the tax — that is a different file. The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
+      content: `An **RCM invoice format under GST** is the self invoice the buyer issues when the supplier is unregistered. The buyer pays the tax under reverse charge. The supplier does not collect it. If you searched for [how to make RCM invoice in GST](/blog/how-to-create-rcm-tax-invoice-format-under-gst-in-excel) — a registered supplier issues that invoice and does not collect the tax — that is a different file. The sheet for it is the [RCM tax invoice format](/templates/rcm-tax-invoice-format). The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
 
 Under Section 31(3)(f) of the CGST Act, a registered business that receives goods or services from an **unregistered supplier** (where GST is payable under Reverse Charge Mechanism) must issue a **self invoice** to itself.
 
@@ -2854,7 +2854,7 @@ Yes, if the Rule 46 particulars are on it, including whether tax is payable on r
       create: { slug: "how-to-create-rcm-bill-format-under-gst-in-excel", ...rcmBillPostData }
     });
 
-    const rcmTaxInvoicePostContent = `To make an RCM invoice in GST, the registered supplier issues the tax invoice and does not collect the tax. The recipient pays that tax to the government. Download the [RCM tax invoice format](/templates/rcm-tax-invoice-format). It is not a self invoice, and it is not the GTA consignment bill. This guide fills one in Excel, with a firm-of-advocates sample you can check by hand: fee ₹40,000, CGST ₹3,600, SGST ₹3,600, and ₹40,000 collected.
+    const rcmTaxInvoicePostContent = `How to make RCM invoice in GST: the registered supplier issues the tax invoice and does not collect the tax. The recipient pays that tax to the government. Download the [RCM tax invoice format](/templates/rcm-tax-invoice-format). It is not a self invoice, and it is not the GTA consignment bill. This guide fills one in Excel, with a firm-of-advocates sample you can check by hand: fee ₹40,000, CGST ₹3,600, SGST ₹3,600, and ₹40,000 collected.
 
 ## Which document you actually need
 
@@ -2943,13 +2943,13 @@ The filled line is the sample: SAC 998212, ₹40,000, 18%, intra-state split of 
     const rcmTaxInvoicePostData = {
       title: "How to Make an RCM Invoice in GST: Do Not Collect the Tax",
       excerpt:
-        "To make an RCM invoice in GST, the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
+        "How to make RCM invoice in GST: the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
       content: rcmTaxInvoicePostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
       seoTitle: "How to Make an RCM Invoice in GST: Do Not Collect the Tax",
       seoDescription:
-        "To make an RCM invoice in GST, the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
+        "How to make RCM invoice in GST: the registered supplier issues the invoice and does not collect the tax. The recipient pays the government. Free Excel file.",
       published: true
     };
     await prisma.blogPost.upsert({
