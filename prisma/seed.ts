@@ -842,7 +842,7 @@ Give the bill its own number. UPB-001 is the sample. Do not reuse a tax-invoice 
 
 Rewrite the amount in words if you change the lines. The printed words match ₹4,800. Excel will not write the words for you.
 
-The ₹4,800 is an expense and there is no input tax on it. When you add the month's sales and costs, use a [profit and loss excel template](/templates/profit-and-loss-statement).
+The ₹4,800 is an expense and there is no input tax on it. When you add the month's sales and costs, use a [profit and loss statement excel](/templates/profit-and-loss-statement) file.
 
 Guide: [How to create a URD purchase bill format in Excel](/blog/how-to-create-urd-purchase-bill-format-in-excel).`,
       fileUrl: "/files/urd-purchase-bill-format.xlsx",
@@ -1491,17 +1491,17 @@ For step-by-step guidance, read: [How to Track Business Expenses in Excel](/blog
     });
 
     const plData = {
-      title: "Profit and Loss Excel Template",
+      title: "Profit and Loss Statement Excel",
       description:
-        "Free profit and loss excel template for Excel and Google Sheets. Enter revenue and expenses and gross profit and net profit calculate automatically.",
+        "Profit and loss statement excel file for Excel and Google Sheets. Enter revenue and expenses and gross profit and net profit calculate automatically.",
       content:
-        "This free **profit and loss excel template** is the income statement for a period. A profit and loss statement shows whether the business made money: list revenue, cost of goods sold, and operating expenses, and the sheet calculates total revenue, gross profit, total expenses, and net profit. Replace the sample figures with your own. It is the month's result without accounting software.",
+        "This free **profit and loss statement excel** file is the income statement for a period. A profit and loss statement shows whether the business made money: list revenue, cost of goods sold, and operating expenses, and the sheet calculates total revenue, gross profit, total expenses, and net profit. Replace the sample figures with your own. It is the month's result without accounting software.",
       fileUrl: "/files/profit-and-loss-statement.xlsx",
       thumbnailUrl: null,
       categoryId: accountingCategory.id,
-      seoTitle: "Profit and Loss Excel Template — Free Download",
+      seoTitle: "Profit and Loss Statement Excel — Free Download",
       seoDescription:
-        "Free profit and loss excel template. Enter revenue and expenses in Excel or Google Sheets. Gross profit and net profit calculate automatically.",
+        "Profit and loss statement excel file. Enter revenue and expenses in Excel or Google Sheets. Gross profit and net profit calculate automatically.",
       features: [
         "Auto-calculates gross profit and net profit",
         "Clear revenue, COGS and expense sections",
