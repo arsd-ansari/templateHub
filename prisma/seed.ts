@@ -3056,7 +3056,7 @@ GST law does not prescribe the software. It is valid when the Rule 55 particular
       create: { slug: "how-to-create-invoice-for-free-sample-under-gst-in-excel", ...freeSamplePostData }
     });
 
-    const urdPurchasePostContent = `**The URD full form in GST is Unregistered Dealer.** What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. Customer type URD means the customer is an unregistered dealer: the buyer on the bill has no GSTIN. It names that buyer's status, not a tax rate. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. Record that purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format). URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. On a bill or in an accounting screen, URD is that status. The person is not registered under GST, so the bill cannot collect CGST, SGST, or IGST. It is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
+    const urdPurchasePostContent = `**The URD full form in GST is Unregistered Dealer.** What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. Customer type URD means the customer is an unregistered dealer: the buyer on the bill has no GSTIN. It names that buyer's status, not a tax rate. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD purchase full form is a purchase from an unregistered dealer. Record that purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format). URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. On a bill or in an accounting screen, URD is that status. The person is not registered under GST, so the bill cannot collect CGST, SGST, or IGST. It is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
 
 A **URD purchase bill format** is the bill an unregistered supplier gives you. It is also what people mean by an **unregistered purchase bill format** and, often, by an **unregistered purchase invoice format under GST**. This guide fills one in Excel and checks the arithmetic: copier paper ₹3,600, ball pens ₹500, a desktop stapler ₹700, total ₹4,800, GST nil.
 
@@ -3131,6 +3131,9 @@ A URD purchase means a purchase from an unregistered dealer. The supplier has no
 ### What is URD purchase meaning?
 URD purchase meaning is a purchase from an unregistered dealer. The supplier has no GSTIN and, under Section 32 of the CGST Act, cannot collect GST. Record it on the [URD purchase bill format](/templates/urd-purchase-bill-format) with tax at zero.
 
+### What is URD purchase full form?
+URD purchase full form is a purchase from an unregistered dealer. The supplier has no GSTIN and, under Section 32 of the CGST Act, cannot collect GST. Record it on the [URD purchase bill format](/templates/urd-purchase-bill-format) with tax at zero.
+
 ### What does URD amount mean?
 URD amount means the value of a purchase from an unregistered dealer. On the sample bill that figure is ₹4,800, the goods total the buyer pays. It is not GST, and it is not a reverse-charge tax. Record it on the [URD purchase bill format](/templates/urd-purchase-bill-format) with the GST cell at zero.
 
@@ -3146,13 +3149,13 @@ URD meaning in GST is an unregistered dealer. The person is not registered, so t
     const urdPurchasePostData = {
       title: "URD Full Form in GST Is Unregistered Dealer",
       excerpt:
-        "The URD full form in GST is Unregistered Dealer. What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. Customer type URD means the customer is an unregistered dealer. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. Download the Excel purchase bill.",
+        "The URD full form in GST is Unregistered Dealer. What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. Customer type URD means the customer is an unregistered dealer. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD purchase full form is a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. Download the Excel purchase bill.",
       content: urdPurchasePostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
       seoTitle: "URD Full Form in GST Is Unregistered Dealer",
       seoDescription:
-        "Customer type URD means the customer is an unregistered dealer. What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. URD full form in GST is Unregistered Dealer. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD amount means that value, not a tax.",
+        "Customer type URD means the customer is an unregistered dealer. What is URD in GST? URD means in GST is an unregistered dealer. URD meaning in GST is an unregistered dealer. URD full form in GST is Unregistered Dealer. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD purchase full form is a purchase from an unregistered dealer. URD amount means that value, not a tax.",
       published: true
     };
     await prisma.blogPost.upsert({
