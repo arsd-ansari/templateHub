@@ -206,7 +206,7 @@ async function main() {
       title: "RCM Invoice Format in Excel — Self Invoice (Unregistered Supplier)",
       description:
         "RCM invoice format under GST is the self invoice the buyer issues when the supplier is unregistered. Free Excel file. Auto-calculates CGST, SGST, and totals.",
-      content: `An **RCM invoice format under GST** is the self invoice the buyer issues when the supplier is unregistered. The buyer pays the tax under reverse charge. The supplier does not collect it. If you searched for [how to make RCM invoice in GST](/blog/how-to-create-rcm-tax-invoice-format-under-gst-in-excel) — a registered supplier issues that invoice and does not collect the tax — that is a different file. The sheet for it is the [RCM tax invoice format](/templates/rcm-tax-invoice-format). The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
+      content: `If you searched for **rcm bill format**, download the [RCM bill format](/templates/rcm-bill-format). That file is the bill a registered supplier issues when the recipient pays the GST. This page is a different document. An **RCM invoice format under GST** is the self invoice the buyer issues when the supplier is unregistered. The buyer pays the tax under reverse charge. The supplier does not collect it. If you searched for [how to make RCM invoice in GST](/blog/how-to-create-rcm-tax-invoice-format-under-gst-in-excel) — a registered supplier issues that invoice and does not collect the tax — that is a different file. The sheet for it is the [RCM tax invoice format](/templates/rcm-tax-invoice-format). The bill an unregistered supplier writes, with no GST and no GSTIN, is also different: the [unregistered dealer invoice format](/templates/urd-purchase-bill-format). If you are the registered supplier issuing a transport bill (a GTA that has not opted to charge GST itself is the usual case), use the [RCM bill format](/templates/rcm-bill-format) instead — that file keeps GST off the amount you collect. An [invoice for free sample under GST](/templates/invoice-for-free-sample-under-gst) is not a self invoice. Free samples are sent with no consideration, GST is not charged, and the plural invoice for free samples under GST is that same delivery challan. Enter description, HSN/SAC, quantity, rate, and GST rate — Taxable Value, CGST, SGST, and Grand Total calculate automatically.
 
 Under Section 31(3)(f) of the CGST Act, a registered business that receives goods or services from an **unregistered supplier** (where GST is payable under Reverse Charge Mechanism) must issue a **self invoice** to itself.
 
@@ -470,10 +470,10 @@ For the tax document raised at receipt, use the [RCM invoice format (self invoic
     });
 
     const rcmBillData = {
-      title: "RCM Bill Format in Excel",
+      title: "RCM Bill Format",
       description:
-        "Free RCM bill format in Excel for a registered supplier. GST is shown for the recipient and is not added to the amount you collect. Sample GTA freight of ₹18,500 at 5%.",
-      content: `This is a free **RCM bill format in Excel**. The registered supplier issues it when GST is payable by the recipient under reverse charge. It is the document a Goods Transport Agency uses when it has not opted to charge GST itself. Rule 46 of the CGST Rules requires the bill to state whether tax is payable on reverse charge. On this sheet that flag is already **Yes**.
+        "RCM bill format in Excel for a registered supplier. GST is shown for the recipient and is not added to the amount you collect. Sample GTA freight of ₹18,500 at 5%.",
+      content: `**RCM bill format** is the free Excel bill a registered supplier issues when GST is payable by the recipient under reverse charge. It is the document a Goods Transport Agency uses when it has not opted to charge GST itself. Rule 46 of the CGST Rules requires the bill to state whether tax is payable on reverse charge. On this sheet that flag is already **Yes**.
 
 Do not use it as a [self invoice](/templates/self-invoice-rcm-template). A self invoice is issued by the recipient, and only when the supplier is not registered (Section 31(3)(f)). If the supplier has a GSTIN and issues this bill, the recipient does not raise a second tax invoice for the same supply.
 
@@ -510,9 +510,9 @@ Guide: [How to create an RCM bill format under GST in Excel](/blog/how-to-create
       fileUrl: "/files/rcm-bill-format.xlsx",
       thumbnailUrl: null,
       categoryId: gstCategory.id,
-      seoTitle: "RCM Bill Format in Excel — Free GST Download",
+      seoTitle: "RCM Bill Format — Free Excel Download",
       seoDescription:
-        "Free RCM bill format in Excel. Registered supplier bill where GST is payable by the recipient. Sample: ₹18,500 GTA freight, CGST ₹462.50 + SGST ₹462.50.",
+        "RCM bill format: free Excel bill a registered supplier issues when the recipient pays GST. Sample GTA freight ₹18,500, CGST ₹462.50 + SGST ₹462.50.",
       features: [
         "Reverse Charge pre-set to Yes, as Rule 46 requires on the bill",
         "Amount payable to the supplier excludes GST",
