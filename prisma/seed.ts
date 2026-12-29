@@ -3056,9 +3056,9 @@ GST law does not prescribe the software. It is valid when the Rule 55 particular
       create: { slug: "how-to-create-invoice-for-free-sample-under-gst-in-excel", ...freeSamplePostData }
     });
 
-    const urdPurchasePostContent = `**URD full form is Unregistered Dealer.** In GST, URD means an unregistered dealer: the person has no GSTIN, so the bill cannot collect CGST, SGST, or IGST. Record that purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format).
+    const urdPurchasePostContent = `**URD purchase means a purchase from an unregistered dealer.** URD purchase meaning is that same purchase. What is URD purchase? It is a purchase from a dealer with no GSTIN. **URD full form is Unregistered Dealer.** In GST, URD means an unregistered dealer: the person has no GSTIN, so the bill cannot collect CGST, SGST, or IGST. Record that purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format).
 
-What is URD in GST? URD means an unregistered dealer. Customer type URD means the buyer on the bill has no GSTIN. It names that buyer's status, not a tax rate. A URD purchase means a purchase from an unregistered dealer. URD purchase meaning is a purchase from an unregistered dealer. URD purchase full form is a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. It is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
+What is URD in GST? URD means an unregistered dealer. Customer type URD means the buyer on the bill has no GSTIN. It names that buyer's status, not a tax rate. URD purchase full form is a purchase from an unregistered dealer. URD amount means the value of a purchase from an unregistered dealer. On the sample bill that amount is ₹4,800, the goods total the buyer pays, and it is not a tax. It is not reverse charge by itself. Section 32 of the CGST Act says a person who is not registered shall not collect tax. The record of that sale is the [URD purchase bill format](/templates/urd-purchase-bill-format).
 
 A **URD purchase bill format** is the bill an unregistered supplier gives you. It is also what people mean by an **unregistered purchase bill format** and, often, by an **unregistered purchase invoice format under GST**. This guide fills one in Excel and checks the arithmetic: copier paper ₹3,600, ball pens ₹500, a desktop stapler ₹700, total ₹4,800, GST nil.
 
@@ -3152,15 +3152,15 @@ URD meaning in GST is an unregistered dealer. The person is not registered, so t
 URD full form is Unregistered Dealer. In GST that is a person with no GSTIN, so the bill cannot collect CGST, SGST, or IGST. Record the purchase on the [URD purchase bill format](/templates/urd-purchase-bill-format) and leave tax at zero.`;
 
     const urdPurchasePostData = {
-      title: "URD Full Form Is Unregistered Dealer",
+      title: "URD Purchase Means a Purchase From an Unregistered Dealer",
       excerpt:
-        "URD full form is Unregistered Dealer. In GST, URD means a person with no GSTIN. Download the Excel purchase bill.",
+        "URD purchase means a purchase from an unregistered dealer. URD full form is Unregistered Dealer. Download the Excel purchase bill.",
       content: urdPurchasePostContent,
       featuredImage: null,
       categoryId: guidesCategory.id,
-      seoTitle: "URD Full Form Is Unregistered Dealer",
+      seoTitle: "URD Purchase Means a Purchase From an Unregistered Dealer",
       seoDescription:
-        "URD full form is Unregistered Dealer. In GST, URD means a person with no GSTIN. Download the Excel URD purchase bill format.",
+        "URD purchase means a purchase from an unregistered dealer. URD full form is Unregistered Dealer. Download the Excel URD purchase bill.",
       published: true
     };
     await prisma.blogPost.upsert({
