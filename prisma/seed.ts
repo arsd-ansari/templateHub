@@ -470,10 +470,10 @@ For the tax document raised at receipt, use the [RCM invoice format (self invoic
     });
 
     const rcmBillData = {
-      title: "RCM Invoice Format for Transport Services",
+      title: "RCM Bill Format for Transport Services",
       description:
-        "RCM invoice format for transport services: the RCM bill a registered GTA issues in Excel. GST is shown for the recipient and is not added to the freight you collect.",
-      content: `**RCM invoice format for transport services** is the **RCM bill format**: the free Excel bill a registered Goods Transport Agency issues when GST is payable by the recipient under reverse charge. It is the document a GTA uses when it has not opted to charge GST itself. Rule 46 of the CGST Rules requires the bill to state whether tax is payable on reverse charge. On this sheet that flag is already **Yes**.
+        "RCM bill format for transport services: the free Excel bill a registered GTA issues when the recipient pays GST. GST is shown for the recipient and is not added to the freight you collect.",
+      content: `**RCM bill format** is the **RCM invoice format for transport services**: the free Excel bill a registered Goods Transport Agency issues when GST is payable by the recipient under reverse charge. It is the document a GTA uses when it has not opted to charge GST itself. Rule 46 of the CGST Rules requires the bill to state whether tax is payable on reverse charge. On this sheet that flag is already **Yes**.
 
 Do not use it as a [self invoice](/templates/self-invoice-rcm-template). A self invoice is issued by the recipient, and only when the supplier is not registered (Section 31(3)(f)). If the supplier has a GSTIN and issues this bill, the recipient does not raise a second tax invoice for the same supply.
 
@@ -510,9 +510,9 @@ Guide: [How to create an RCM bill format under GST in Excel](/blog/how-to-create
       fileUrl: "/files/rcm-bill-format.xlsx",
       thumbnailUrl: null,
       categoryId: gstCategory.id,
-      seoTitle: "RCM Invoice Format for Transport Services — Free Excel",
+      seoTitle: "RCM Bill Format for Transport Services — Free Excel",
       seoDescription:
-        "RCM invoice format for transport services. Free Excel RCM bill a registered GTA issues when the recipient pays GST. Sample freight ₹18,500 at 5%.",
+        "RCM bill format. Free Excel RCM invoice for transport services. A registered GTA issues it when the recipient pays GST. Sample freight ₹18,500 at 5%.",
       features: [
         "Reverse Charge pre-set to Yes, as Rule 46 requires on the bill",
         "Amount payable to the supplier excludes GST",
